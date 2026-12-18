@@ -513,6 +513,119 @@ img,svg,video,canvas{max-width:100%}
   .set-tg{display:flex;align-items:center;justify-content:space-between;width:100%;border:1px solid var(--border);background:var(--surface2);color:var(--text);border-radius:10px;padding:7px 12px;font:inherit;font-weight:700;font-size:13px;margin:0 0 8px;cursor:pointer}
   .ed-set:not(.open){display:none!important}
 }
+
+/* ---------- Kod Editörü IDE Katmanı (IntelliSense, Parametre İpucu, Hata/İzleme Vurgusu, Durum Çubuğu, Sekmeler) ---------- */
+.ed-shell{position:relative}
+.ed-tabs{display:flex;align-items:center;gap:2px;padding:5px 6px 0;background:color-mix(in srgb,var(--code-bg) 84%,#808080);border:1px solid var(--border);border-bottom:1px solid color-mix(in srgb,var(--code-text) 14%,transparent);border-radius:12px 12px 0 0;overflow-x:auto;scrollbar-width:thin}
+.ed-tab{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid transparent;border-bottom:0;border-radius:8px 8px 0 0;background:transparent;color:var(--code-text);opacity:.68;font-family:var(--mono);font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;user-select:none;max-width:220px}
+.ed-tab:hover{opacity:.92;background:color-mix(in srgb,var(--code-text) 7%,transparent)}
+.ed-tab.on{opacity:1;background:var(--code-bg);border-color:color-mix(in srgb,var(--code-text) 18%,transparent);box-shadow:inset 0 2px 0 var(--accent)}
+.ed-tab-nm{overflow:hidden;text-overflow:ellipsis}
+.ed-tab-x{border:0;background:transparent;color:inherit;opacity:.65;width:18px;height:18px;min-height:18px;border-radius:5px;display:inline-grid;place-items:center;font-size:14px;line-height:1;padding:0;cursor:pointer}
+.ed-tab-x:hover{opacity:1;background:color-mix(in srgb,var(--tk-err,#f48771) 28%,transparent);color:var(--tk-err,#f48771)}
+.ed-tab-add{border:0;background:transparent;color:var(--code-text);opacity:.75;width:28px;height:28px;min-height:28px;border-radius:7px;display:inline-grid;place-items:center;font-size:17px;font-weight:900;line-height:1;padding:0;margin:0 2px 3px;cursor:pointer;flex:none}
+.ed-tab-add:hover{opacity:1;background:color-mix(in srgb,var(--code-text) 12%,transparent)}
+.ed-tab-inp{font-family:var(--mono);font-size:12.5px;font-weight:700;background:var(--surface);color:var(--text);border:1px solid var(--accent);border-radius:5px;padding:1px 5px;width:120px;outline:none}
+.editor.kod-ed{border-radius:0;border-top:0;border-bottom:0}
+#kodEdWrap .gutter,.gv-editor .gutter{min-width:50px;padding-bottom:32px}
+.ed-bg{position:absolute;inset:0;margin:0;padding:12px 0 32px;font-family:var(--mono);font-size:var(--ed-fs)!important;line-height:1.6;pointer-events:none;overflow:auto;white-space:pre;scrollbar-width:none}
+.ed-bg::-webkit-scrollbar{display:none}
+.ed-bg-ln{height:1.6em;min-width:100%}
+.ed-bg-ln.is-cur{background:color-mix(in srgb,var(--code-text) 6%,transparent);box-shadow:inset 2px 0 0 color-mix(in srgb,var(--accent) 60%,transparent)}
+:root[data-ctheme="githublight"] .ed-bg-ln.is-cur{background:rgba(0,0,0,.04)}
+.ed-bg-ln.is-err{background:color-mix(in srgb,var(--tk-err,#f48771) 18%,transparent);box-shadow:inset 3px 0 0 var(--tk-err,#f48771)}
+.ed-bg-ln.is-trace{background:color-mix(in srgb,var(--yellow,#f2c230) 22%,transparent);box-shadow:inset 3px 0 0 var(--yellow,#f2c230)}
+.gut-ln{display:block;height:1.6em;line-height:1.6}
+.gut-ln.is-cur{color:var(--code-text)!important;font-weight:700}
+.gut-ln.is-err{color:var(--tk-err,#f48771)!important;font-weight:800;background:color-mix(in srgb,var(--tk-err,#f48771) 18%,transparent);border-radius:4px;padding:0 3px;margin:0 -3px;cursor:help}
+.gut-ln.is-trace{color:var(--yellow,#f2c230)!important;font-weight:900;background:color-mix(in srgb,var(--yellow,#f2c230) 18%,transparent);border-radius:4px;padding:0 3px;margin:0 -3px}
+:root[data-ctheme="githublight"] .gut-ln.is-trace{color:#b45309!important}
+.ed-brk{background:color-mix(in srgb,var(--accent) 28%,transparent);outline:1px solid color-mix(in srgb,var(--accent) 85%,var(--code-text));border-radius:3px}
+.ed-ac{position:absolute;z-index:45;min-width:270px;max-width:min(440px,calc(100% - 14px));max-height:224px;overflow-y:auto;background:var(--code-bg);color:var(--code-text);border:1px solid color-mix(in srgb,var(--code-text) 24%,var(--border));border-radius:10px;box-shadow:0 12px 28px rgba(0,0,0,.36);padding:4px;font-family:var(--ui);font-size:13px}
+.ed-ac-item{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr) auto;align-items:center;gap:8px;padding:5px 8px;border-radius:7px;cursor:pointer;user-select:none}
+.ed-ac-item:hover{background:color-mix(in srgb,var(--code-text) 9%,transparent)}
+.ed-ac-item.on{background:var(--tk-sel,rgba(38,79,120,.85));color:var(--code-text)}
+.ed-ac-lbl{font-family:var(--mono);font-weight:700;font-size:13px;white-space:nowrap}
+.ed-ac-lbl mark{background:none;color:var(--tk-fn,#dcdcaa);font-weight:900;text-decoration:underline}
+.ed-ac-desc{font-size:12px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ed-ac-tag{font-size:10.5px;font-weight:800;padding:1px 6px;border-radius:999px;white-space:nowrap;border:1px solid currentColor;opacity:.92}
+.ed-ac-tag.k-kw{color:var(--tk-kw)}
+.ed-ac-tag.k-bi{color:var(--tk-bi)}
+.ed-ac-tag.k-mt{color:var(--tk-fn)}
+.ed-ac-tag.k-vr{color:var(--tk-var)}
+.ed-ac-tag.k-fn{color:var(--tk-deff,var(--tk-fn))}
+.ed-ac-tag.k-cl{color:var(--tk-cls)}
+.ed-ac-tag.k-md{color:var(--tk-str)}
+.ed-sig{position:absolute;z-index:44;max-width:min(450px,calc(100% - 14px));background:var(--code-bg);color:var(--code-text);border:1px solid color-mix(in srgb,var(--code-text) 24%,var(--border));border-radius:9px;box-shadow:0 8px 22px rgba(0,0,0,.32);padding:6px 10px;font-size:12.5px;line-height:1.42;pointer-events:none}
+.ed-sig-hd{font-family:var(--mono);font-size:12.5px;color:var(--tk-bi);margin-bottom:2px;white-space:pre-wrap;word-break:break-word}
+.ed-sig-hd .p-on{color:var(--tk-kw);font-weight:800;text-decoration:underline}
+.ed-sig-ds{color:var(--code-text);opacity:.88;font-family:var(--ui)}
+.ed-err-tip{position:absolute;z-index:43;max-width:min(450px,calc(100% - 18px));background:color-mix(in srgb,var(--code-bg) 88%,var(--tk-err,#dc2626));color:var(--code-text);border:1px solid var(--tk-err,#f48771);border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,.32);padding:5px 10px;font-size:12.5px;line-height:1.4;pointer-events:none}
+.ed-err-tip b{color:var(--tk-err,#f48771);font-family:var(--mono)}
+.ed-status{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 12px;padding:5px 12px;background:color-mix(in srgb,var(--code-bg) 90%,#808080);color:var(--code-text);border:1px solid var(--border);border-radius:0 0 12px 12px;font-family:var(--mono);font-size:12px;line-height:1.45;user-select:none}
+.ed-st-l,.ed-st-r{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.ed-st-sep{opacity:.35}
+.ed-st-muted{opacity:.78}
+.ed-st-err{color:var(--tk-err,#f48771);font-weight:800;cursor:pointer;background:none;border:0;padding:0;font:inherit}
+.ed-st-err:hover{text-decoration:underline}
+
+/* ---------- Blok Atölyesi Arama Kutusu (#palSearch) ---------- */
+.pal-search-wrap{position:relative;display:flex;align-items:center;margin-bottom:8px;flex:none}
+.pal-search{width:100%;border:1px solid var(--border);background:var(--surface2);color:var(--text);font:inherit;font-size:13.5px;font-weight:700;padding:7px 28px 7px 10px;border-radius:10px;outline:none;transition:border-color .15s,background .15s}
+.pal-search:focus{border-color:var(--accent);background:var(--surface)}
+.pal-search::placeholder{color:var(--muted);font-weight:600}
+.pal-search::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+.pal-search-clr{position:absolute;right:5px;border:0;background:transparent;color:var(--muted);width:22px;height:22px;min-height:22px;border-radius:50%;display:grid;place-items:center;font-size:16px;font-weight:900;line-height:1;padding:0;cursor:pointer}
+.pal-search-clr:hover{background:var(--border);color:var(--text)}
+.pal.search-open .pal-list{display:flex}
+.pal.search-open .pal-hint{display:none}
+.pal.search-open .cats{margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.pal-srch-lbl{font-size:12.5px;font-weight:800;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.pal-empty{font-size:13px;color:var(--muted);font-weight:700;padding:12px 6px;margin:0;line-height:1.4}
+
+/* ---------- Kitapçık Arama (#bookSearch) & Değişken İzleyici (#traceBox) ---------- */
+.book-search-wrap{margin:8px 0 10px}
+.toc ol.is-search{display:flex!important;flex-direction:column;gap:4px;max-height:360px;overflow-y:auto}
+.toc ol.is-search li button{white-space:normal!important;align-items:flex-start;flex-direction:column;gap:2px;padding:7px 9px;border:1px solid var(--border);background:var(--surface2)}
+.toc ol.is-search li button:hover{border-color:var(--accent);background:var(--accent-soft)}
+.bk-sr-top{display:flex;align-items:center;gap:6px;width:100%;font-size:13.5px;font-weight:800;line-height:1.3}
+.bk-sr-tag{font-size:10.5px;font-weight:900;padding:1px 6px;border-radius:999px;background:var(--accent-soft);color:var(--accent);flex:none}
+.bk-sr-sub{font-size:11.5px;font-weight:600;color:var(--muted);line-height:1.25}
+.book-hit{animation:bookhit 1.5s ease-out}
+@keyframes bookhit{0%{box-shadow:0 0 0 4px var(--yellow,#f2c230)}100%{box-shadow:none}}
+
+.btn.trace-on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.trace-box{margin-top:10px;border:1px solid var(--border);border-radius:12px;background:var(--surface2);overflow:hidden}
+.trace-hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;background:var(--surface);border-bottom:1px solid var(--border)}
+.trace-ttl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-weight:900;font-size:14px}
+.trace-pill{font-family:var(--mono);font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.trace-pill.warn{background:var(--tip-soft);color:var(--text)}
+.trace-pill.bad{background:var(--bad-soft);color:var(--bad)}
+.trace-nav{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.trace-rng{width:110px;accent-color:var(--accent);cursor:pointer}
+.trace-body{padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.trace-cur{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;color:var(--muted);font-weight:700}
+.trace-cur code{background:var(--code-bg);color:var(--code-text);border-color:var(--border);padding:3px 8px;border-radius:7px;font-size:12.5px;white-space:pre;max-width:100%;overflow-x:auto}
+.trace-tbl-w{overflow-x:auto;max-height:230px;overflow-y:auto;border:1px solid var(--border);border-radius:9px;background:var(--surface)}
+.trace-tbl{width:100%;border-collapse:collapse;font-size:13px}
+.trace-tbl th,.trace-tbl td{padding:6px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+.trace-tbl th{background:var(--surface2);font-weight:900;font-size:12px;color:var(--muted);position:sticky;top:0}
+.trace-tbl tr:last-child td{border-bottom:0}
+.trace-tbl td.v-nm{font-family:var(--mono);font-weight:800;white-space:nowrap}
+.trace-tbl td.v-tp span{font-family:var(--mono);font-size:11.5px;font-weight:800;padding:1px 6px;border-radius:6px;background:var(--surface2);border:1px solid var(--border)}
+.trace-tbl td.v-vl{font-family:var(--mono);white-space:pre-wrap;word-break:break-word}
+.trace-tbl tr.is-chg td{background:color-mix(in srgb,var(--ok-soft) 55%,transparent)}
+.trace-chg-dot{color:var(--ok);font-size:11px;margin-left:5px;font-family:var(--ui);font-weight:900}
+.trace-msg{font-size:13.5px;font-weight:700;color:var(--muted);margin:0;padding:4px 2px}
+
+/* ---------- İlerleme Yedekle / Yükle Menüsü ---------- */
+.hdr-tools{display:flex;align-items:center;gap:8px}
+.bk-wrap{position:relative}
+.bk-pop{position:absolute;right:0;top:calc(100% + 6px);z-index:95;width:270px;max-width:calc(100vw - 20px);background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:12px;box-shadow:0 14px 32px rgba(0,0,0,.22);padding:10px 12px;display:flex;flex-direction:column;gap:7px}
+.bk-pop-h{font-weight:900;font-size:13.5px}
+.bk-pop-p{margin:0;font-size:12px;color:var(--muted);line-height:1.35;font-weight:600}
+.bk-pop .btn{justify-content:center;width:100%}
+@media (max-width:640px){.bk-lbl-full{display:none}}
 </style>
 </head>
 <body class="hide-ai">
@@ -525,7 +638,19 @@ img,svg,video,canvas{max-width:100%}
     <button data-view="algoritma"><span class="ti">🧭</span> <span class="tl">Algoritma</span></button>
     <button data-view="gorevler"><span class="ti">🏁</span> <span class="tl">Görevler</span> <span class="gv-badge" id="gvBadge">0/50</span></button>
   </nav>
-  <div id="engine" class="engine">⏳ Python yükleniyor…</div>
+  <div class="hdr-tools">
+    <div class="bk-wrap" id="backupWrap">
+      <button type="button" class="btn sm" id="backupMenuBtn" aria-expanded="false" aria-haspopup="menu" title="Tüm ilerlemeyi ve kodları JSON olarak yedekle veya geri yükle">💾 <span>Yedekle<span class="bk-lbl-full"> / Yükle</span></span></button>
+      <div class="bk-pop" id="backupPop" role="menu" hidden>
+        <div class="bk-pop-h">💾 İlerleme Yedeği (JSON)</div>
+        <p class="bk-pop-p">Kitapçık ilerlemesi, görev puanları, bloklar, kod sekmeleri ve tema ayarlarını yedekle veya başka tarayıcıya taşı.</p>
+        <button type="button" class="btn sm primary" id="exportBackupBtn" role="menuitem">⬇ Yedeği İndir (.json)</button>
+        <button type="button" class="btn sm" id="importBackupBtn" role="menuitem">📂 Yedek Yükle (.json)</button>
+        <input type="file" id="backupFileIn" accept=".json,application/json" hidden>
+      </div>
+    </div>
+    <div id="engine" class="engine">⏳ Python yükleniyor…</div>
+  </div>
 </header>
 
 <main>
@@ -536,6 +661,10 @@ img,svg,video,canvas{max-width:100%}
         <div class="prog"><i id="progBar"></i></div>
         <div class="prog-t" id="progTxt"></div>
         <div class="ed-set vw-col" role="group" aria-label="Kitapçık görünümü"><b class="vw-h">Görünüm</b><span class="ed-fs">📖 Metin <button class="btn sm" data-fs="book" data-d="-1" aria-label="📖 Metin küçült">A−</button><b data-fsv="book">16</b><button class="btn sm" data-fs="book" data-d="1" aria-label="📖 Metin büyüt">A+</button></span><span class="ed-fs">🐍 Kod blokları <button class="btn sm" data-fs="bcode" data-d="-1" aria-label="🐍 Kod blokları küçült">A−</button><b data-fsv="bcode">14</b><button class="btn sm" data-fs="bcode" data-d="1" aria-label="🐍 Kod blokları büyüt">A+</button></span><label>🎨 Tema <select class="cThemeSel" aria-label="Kod teması"><option value="darkplus">VS Code Dark+</option><option value="onedark">One Dark</option><option value="monokai">Monokai</option><option value="dracula">Dracula</option><option value="catppuccin">Catppuccin</option><option value="githublight">GitHub Açık</option></select></label><button class="btn sm" data-fsreset="kitap">↺ Varsayılan</button></div>
+        <div class="pal-search-wrap book-search-wrap">
+          <input type="search" id="bookSearch" class="pal-search" placeholder="🔍 Konu, başlık veya örnek ara…" aria-label="Kitapçıkta ara" autocomplete="off" spellcheck="false">
+          <button type="button" id="bookSearchClr" class="pal-search-clr" title="Aramayı temizle" aria-label="Aramayı temizle" hidden>×</button>
+        </div>
         <ol id="tocList"></ol>
       </aside>
       <article class="chapter panel" id="chapter"></article>
@@ -545,6 +674,10 @@ img,svg,video,canvas{max-width:100%}
   <section id="v-bloklar" class="view" hidden>
     <div class="blk-layout">
       <aside class="pal panel" id="palette">
+        <div class="pal-search-wrap">
+          <input type="search" id="palSearch" class="pal-search" placeholder="🔍 Blok ara (ör. döngü, print, liste)…" aria-label="Blok ara" autocomplete="off" spellcheck="false">
+          <button type="button" id="palSearchClr" class="pal-search-clr" title="Aramayı temizle" aria-label="Aramayı temizle" hidden>×</button>
+        </div>
         <div class="cats" id="cats"></div>
         <p class="pal-hint">Bloğu sürükleyip çalışma alanına bırak ya da dokunarak sona ekle. Silmek için bloğu buraya geri sürükle. Beyaz kutulara Python ifadesi yazılır. Bloka sağ tıkla: çoğalt, kopyala, yapıştır, sil.</p>
         <div class="pal-list" id="palList"></div>
@@ -575,7 +708,7 @@ img,svg,video,canvas{max-width:100%}
           <div class="bar" style="margin-top:8px">
             <button class="btn sm" id="copyPy">📋 Kopyala</button>
             <button class="btn sm" id="toEditor">💻 Editöre aktar</button>
-            <button class="btn sm dl-btn" id="zipB" hidden>⬇ Proje (.zip)</button>
+            <button class="btn sm dl-btn" id="zipB">⬇ Proje (.zip)</button>
             <button class="btn sm ai-btn" id="aiExpB">🤖 Claude’a açıklat</button>
           </div>
           <div class="ai" id="aiB"></div>
@@ -594,12 +727,17 @@ img,svg,video,canvas{max-width:100%}
       <div class="panel" style="padding:12px">
         <div class="bar" style="margin-bottom:10px">
           <select class="btn" id="exSel" aria-label="Örnek kod yükle"></select>
+          <input type="file" id="pyFileIn" accept=".py,.txt" hidden>
+          <button class="btn" id="openPyBtn" title="Bilgisayardan .py dosyası aç">📂 .py Aç</button>
+          <button class="btn" id="dlPyBtn" title="Aktif sekmeyi .py dosyası olarak indir">💾 .py İndir</button>
           <button class="btn" id="explainBtn">🔍 Satır satır açıkla</button>
           <button class="btn" id="flowBtn">🔀 Akış şeması</button>
           <button class="btn" id="copyEd">📋 Kopyala</button>
-          <button class="btn dl-btn" id="zipK" hidden>⬇ Proje (.zip)</button>
+          <button class="btn" id="toBlocksBtn" title="Editördeki Python kodunu görsel bloklara dönüştür">🧩 Bloklara Aktar</button>
+          <button class="btn dl-btn" id="zipK">⬇ Proje (.zip)</button>
           <button class="btn" id="clearEd">🗑 Temizle</button>
           <span style="flex:1"></span>
+          <button class="btn" id="traceK" title="Kodu adım adım çalıştır ve değişkenlerin değişimini izle">🔎 Değişkenleri İzle</button>
           <button class="btn run" id="runK">▶ Çalıştır</button>
           <button class="btn stop" id="stopK" disabled>■ Durdur</button>
         </div>
@@ -609,14 +747,37 @@ img,svg,video,canvas{max-width:100%}
           <span class="ed-fs">🖥️ Çıktı yazısı <button class="btn sm" data-fs="con" data-d="-1" aria-label="Çıktı yazısını küçült">A−</button><b id="fsConV" data-fsv="con">14</b><button class="btn sm" data-fs="con" data-d="1" aria-label="Çıktı yazısını büyüt">A+</button></span>
           <button class="btn sm" id="fsReset">↺ Varsayılan</button>
         </div>
-        <div class="editor">
-          <div class="gutter" id="gut">1</div>
-          <div class="ed-inner">
-            <pre class="ed-hl" id="edHl" aria-hidden="true"></pre>
-            <textarea id="ed" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Python kod alanı"></textarea>
+        <div class="ed-shell" id="edShell">
+          <div class="ed-tabs" id="edTabs" role="tablist" aria-label="Açık Python sekmeleri"></div>
+          <div class="editor kod-ed" id="kodEdWrap">
+            <div class="gutter" id="gut">1</div>
+            <div class="ed-inner">
+              <div class="ed-bg" id="edBg" aria-hidden="true"></div>
+              <pre class="ed-hl" id="edHl" aria-hidden="true"></pre>
+              <textarea id="ed" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Python kod alanı"></textarea>
+            </div>
+          </div>
+          <div class="ed-ac" id="edAc" role="listbox" aria-label="Kod tamamlama önerileri" hidden></div>
+          <div class="ed-sig" id="edSig" role="status" aria-live="polite" hidden></div>
+          <div class="ed-err-tip" id="edErrTip" role="tooltip" hidden></div>
+          <div class="ed-status" id="edStatus" role="status" aria-live="polite">
+            <div class="ed-st-l">
+              <span id="edStPos">Satır 1, Sütun 1</span>
+              <span class="ed-st-sep">·</span>
+              <span id="edStLines" class="ed-st-muted">Toplam 1 satır</span>
+              <button type="button" id="edStErr" class="ed-st-err" hidden></button>
+            </div>
+            <div class="ed-st-r">
+              <span id="edStFile" class="ed-st-muted">main.py</span>
+              <span class="ed-st-sep">·</span>
+              <span id="edStTheme" class="ed-st-muted">VS Code Dark+</span>
+              <span class="ed-st-sep">·</span>
+              <span>UTF-8 · Python 3</span>
+            </div>
           </div>
         </div>
-        <p style="font-size:13.5px;color:var(--muted);margin:8px 2px 0">Tab tuşu 4 boşluk girinti ekler, Shift+Tab geri alır. İki nokta (:) ile biten satırdan sonra Enter’a basınca girinti otomatik artar.</p>
+        <p style="font-size:13.5px;color:var(--muted);margin:8px 2px 0">Kısayollar: <code>Ctrl+Enter</code> çalıştır · <code>Ctrl+/</code> yorum satırı · <code>Ctrl+Space</code> kod tamamlama · Sekme adına çift tıklayarak yeniden adlandır.</p>
+        <div class="trace-box" id="traceBox" hidden></div>
         <div class="explain" id="explain"></div>
       </div>
       <div class="side">
@@ -710,18 +871,18 @@ const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.
 /* ================= SÖZDİZİMİ RENKLENDİRME ================= */
 const KW=new Set('False None True and as assert async await break class continue def del elif else except finally for from global if import in is lambda match case nonlocal not or pass raise return try while with yield'.split(' '));
 const BI=new Set('print input int float str bool len range list dict set tuple type abs min max sum round sorted enumerate zip map filter isinstance super open self'.split(' '));
-function hl(code){
+function hl(code,brkSet=null,baseOff=0){
   const re=/(#[^\n]*)|((?:\b[rRbBuUfF]{1,2})?(?:"""[\s\S]*?(?:"""|$)|'''[\s\S]*?(?:'''|$)|"(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?))|(@[A-Za-z_][\w.]*)|(\b0[xXbBoO][\da-fA-F_]+\b|\b\d[\d_]*(?:\.\d[\d_]*)?(?:[eE][+-]?\d+)?j?\b|\.\d+\b)|([A-Za-z_ğüşıöçĞÜŞİÖÇ][\wğüşıöçĞÜŞİÖÇ]*)|(\*\*=?|\/\/=?|->|[+\-*/%@&|^~<>!=]=?|:=)|([()[\]{}.,:;])/g;
   let out='',last=0,m,prev='',prev2='';
   const sp=(c,t)=>`<span class="${c}">${esc(t)}</span>`;
   while((m=re.exec(code))){
     out+=esc(code.slice(last,m.index));const t=m[0];last=re.lastIndex;
     if(m[1]){out+=sp('t-com',t);continue}
-    if(m[2]){out+=hlString(t);prev='str';continue}
+    if(m[2]){out+=hlString(t,brkSet,baseOff+m.index);prev='str';continue}
     if(m[3]){out+=sp('t-dec',t);continue}
     if(m[4]){out+=sp('t-num',t);prev='num';continue}
     if(m[6]){out+=sp('t-op',t);prev2=prev;prev=t;continue}
-    if(m[7]){out+=esc(t);prev2=prev;prev=t;continue}
+    if(m[7]){out+=(brkSet&&brkSet.has(baseOff+m.index))?`<span class="ed-brk">${esc(t)}</span>`:esc(t);prev2=prev;prev=t;continue}
     let cls;
     if(prev==='def')cls='t-def';
     else if(prev==='class')cls='t-cls';
@@ -739,9 +900,10 @@ function hl(code){
   }
   return out+esc(code.slice(last));
 }
-function hlString(tok){
+function hlString(tok,brkSet=null,tokOff=0){
   const pm=tok.match(/^([rRbBuUfF]{0,2})("""|'''|"|')/);const pre=pm[1],q=pm[2];
   const isF=/[fF]/.test(pre),raw=/[rR]/.test(pre);
+  const bodyOff=tokOff+pre.length+q.length;
   let body=tok.slice(pre.length+q.length),tail='';
   if(body.endsWith(q)&&body.length>=q.length){tail=q;body=body.slice(0,-q.length)}
   let o=(pre?`<span class="t-pre">${esc(pre)}</span>`:'')+`<span class="t-str">${esc(q)}`;
@@ -762,10 +924,13 @@ function hlString(tok){
         if(d===0&&cut<0&&((ch==='!'&&body[e+1]!=='=')||(ch===':'&&!/^\s*lambda\b/.test(body.slice(k+1,e)))))cut=e}
       flush();o+='</span>';
       const expr=body.slice(k+1,cut>=0?cut:e),rest=cut>=0?body.slice(cut,e):'';
+      const exprOff=bodyOff+k+1;
+      const openCls=(brkSet&&brkSet.has(bodyOff+k))?'t-fbr ed-brk':'t-fbr';
+      const closeCls=(brkSet&&brkSet.has(bodyOff+e))?'t-fbr ed-brk':'t-fbr';
       const dm=expr.match(/^([\s\S]*?[^=!<>])(\s*=\s*)$/);
-      o+='<span class="t-fbr">{</span>'+(dm?hl(dm[1])+`<span class="t-fmt">${esc(dm[2])}</span>`:hl(expr));
+      o+=`<span class="${openCls}">{</span>`+(dm?hl(dm[1],brkSet,exprOff)+`<span class="t-fmt">${esc(dm[2])}</span>`:hl(expr,brkSet,exprOff));
       if(rest)o+=`<span class="t-fmt">${esc(rest).replace(/\{|\}/g,x=>`<span class="t-fbr">${x}</span>`)}</span>`;
-      if(e<body.length)o+='<span class="t-fbr">}</span>';
+      if(e<body.length)o+=`<span class="${closeCls}">}</span>`;
       o+='<span class="t-str">';k=e+1;continue}
     buf+=c;k++}
   flush();return o+esc(tail)+'</span>';
@@ -1267,17 +1432,18 @@ function askInput(out,prompt){
     });
   });
 }
-function setRunUI(on){['runB','runK'].forEach(id=>$('#'+id).disabled=on);['stopB','stopK'].forEach(id=>$('#'+id).disabled=!on)}
+function setRunUI(on){['runB','runK','traceK'].forEach(id=>{const b=$('#'+id);if(b)b.disabled=on});['stopB','stopK'].forEach(id=>{const b=$('#'+id);if(b)b.disabled=!on})}
 function showOffline(out,libs,known,localReason){
   out.innerHTML='';
   if(libs.length)appendOut(out,`🔒 Bu kod ${libs.map(l=>LIBS[l]).join(', ')} kütüphanesini kullanıyor. Tarayıcıdaki Python motoru yalnızca standart Python’u çalıştırabilir.\n`,'lib');
   else if(localReason)appendOut(out,`🔒 ${localReason}\n`,'lib');
   if(known){appendOut(out,'\n— Bilgisayarında çalıştırınca göreceğin örnek çıktı —\n','lib');appendOut(out,known+'\n','sim')}
-  appendOut(out,`\n💻 Bilgisayarında çalıştırmak için${libs.length?`:\n   ${pipCmd(libs)}\n  komutuyla kütüphaneleri kur, sonra`:''} kodu bir .py dosyasına kaydedip çalıştır.`+(capDL?' “⬇ Proje (.zip)” düğmesi hazır proje klasörü verir.':'')+(capSample&&!known?' “🤖 Çıktıyı tahmin et” ile Claude’a tahmin ettirebilirsin.':'')+'\n','lib');
+  appendOut(out,`\n💻 Bilgisayarında çalıştırmak için${libs.length?`:\n   ${pipCmd(libs)}\n  komutuyla kütüphaneleri kur, sonra`:''} kodu bir .py dosyasına kaydedip çalıştır. “⬇ Proje (.zip)” düğmesi hazır proje klasörü verir.`+(capSample&&!known?' “🤖 Çıktıyı tahmin et” ile Claude’a tahmin ettirebilirsin.':'')+'\n','lib');
 }
 function runPython(code,outId,stageId,known,localReason){
   const out=$('#'+outId);
   if(running)return;
+  if(outId==='outK'){if(typeof clearEdError==='function')clearEdError();if(typeof clearTraceHighlight==='function')clearTraceHighlight()}
   const libs=libsIn(code);
   if(libs.length||localReason){showOffline(out,libs,known,localReason);return}
   out.innerHTML='';
@@ -1301,9 +1467,18 @@ function runPython(code,outId,stageId,known,localReason){
     .then(()=>appendOut(out,'\n✔ Program tamamlandı.\n','ok'))
     .catch(e=>{
       const msg=typeof e==='string'?e:(e&&e.toString?e.toString():String(e));
-      appendOut(out,'\n✖ '+msg.replace(/ on line (\d+)/,' (satır $1)')+'\n','err');
-      const m=msg.match(/^(\w+Error)/);if(m&&HINTS[m[1]])appendOut(out,'💡 '+HINTS[m[1]]+'\n','hint');
+      const trMsg=msg.replace(/ on line (\d+)/,' (satır $1)');
+      appendOut(out,'\n✖ '+trMsg+'\n','err');
+      const m=msg.match(/^(\w+Error)/);
+      const hint=(m&&HINTS[m[1]])?HINTS[m[1]]:'';
+      if(hint)appendOut(out,'💡 '+hint+'\n','hint');
       if(m&&m[1]==='SyntaxError'&&/\bmatch\b/.test(code))appendOut(out,'💡 match-case Python 3.10 ile geldi; bu tarayıcı motoru desteklemez, bilgisayarında dene.\n','hint');
+      if(outId==='outK'&&typeof setEdError==='function'){
+        const lm=msg.match(/(?:on line|satır)\s+(\d+)/i);
+        const tb=(e&&Array.isArray(e.traceback)&&e.traceback.length)?e.traceback[e.traceback.length-1].lineno:null;
+        const ln=lm?+lm[1]:(tb?+tb:null);
+        if(ln)setEdError(ln,trMsg+(hint?' — '+hint:''));
+      }
     })
     .finally(()=>{running=false;pendingInput=null;setRunUI(false)});
 }
@@ -1344,7 +1519,6 @@ async function askAI(kind,code,consoleText,box){
   }finally{aiBusy=false}
 }
 async function zipProject(code,btn){
-  if(!capDL)return;
   const libs=libsIn(code);let main='main.py',run='python main.py';
   if(libs.includes('flask')){main='app.py';run='python app.py\n# ya da: flask --app app run --debug'}
   else if(libs.includes('fastapi')){run='uvicorn main:app --reload\n# Dokümantasyon: http://127.0.0.1:8000/docs'}
@@ -1376,22 +1550,45 @@ python manage.py runserver`:run}
 `;
   const o=btn.textContent;
   try{
-    let data,filename;
+    let blob,filename;
     if(typeof JSZip!=='undefined'){
       const z=new JSZip();z.file(main,code);if(pips.length)z.file('requirements.txt',pips.join('\n')+'\n');z.file('README.md',readme);
-      data=await z.generateAsync({type:'blob'});filename='pyblok-proje.zip';
-    }else{data=code;filename='pyblok-kod.txt'}
-    await capDL.save({filename,data});
-    btn.textContent='✔ Kaydedildi';
+      blob=await z.generateAsync({type:'blob'});filename='pyblok-proje.zip';
+    }else{
+      blob=new Blob([code],{type:'text/x-python;charset=utf-8'});filename=main;
+    }
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url;a.download=filename;a.style.display='none';
+    document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1500);
+    btn.textContent='✔ İndirildi';
   }catch(e){
-    btn.textContent=e&&e.code==='declined'?'İptal edildi':'Kaydedilemedi';
-    if(e&&['unavailable','not_granted','capability_disabled','capability_removed'].includes(e.code))$$('.dl-btn').forEach(b=>b.hidden=true);
+    btn.textContent='✖ İndirilemedi';
   }
   setTimeout(()=>btn.textContent=o,1600);
 }
 
 /* ================= BLOK ATÖLYESİ ================= */
-let ws=[],hist=[],curCat='io',catOpen=false,genMode='py',blkSrc=null,selBlk=null,blkClip=null,blkMenu=null;
+let ws=[],hist=[],curCat='io',catOpen=false,palQuery='',genMode='py',blkSrc=null,selBlk=null,blkClip=null,blkMenu=null;
+const trFold=s=>String(s).toLocaleLowerCase('tr-TR').replace(/[ğüşıöçâîû]/g,c=>({ğ:'g',ü:'u',ş:'s',ı:'i',ö:'o',ç:'c',â:'a',î:'i',û:'u'}[c]||c));
+let blkIdxCache=null;
+function getBlkSearchIndex(){
+  if(blkIdxCache)return blkIdxCache;
+  blkIdxCache=new Map();
+  for(const[k,D]of Object.entries(B)){
+    const catName=CATS[D.cat]?CATS[D.cat].n:'';
+    const grpName=(GROUPS.find(([,cs])=>cs.includes(D.cat))||[''])[0];
+    const f=Object.fromEntries(D.L.filter(p=>typeof p==='object').map(p=>[p.f,p.d]));
+    const lbl=D.L.map(p=>typeof p==='string'?p:(p.o?p.o.map(o=>Array.isArray(o)?o.join(' '):o).join(' ')+' '+p.d:p.d)).join(' ');
+    let py='',alg='';
+    try{py=D.py(f)}catch(e){}
+    try{alg=D.alg(f)}catch(e){}
+    const raw=`${k} ${D.cat} ${catName} ${grpName} ${lbl} ${py} ${alg}`;
+    blkIdxCache.set(k,{tr:raw.toLocaleLowerCase('tr-TR'),fold:trFold(raw)});
+  }
+  return blkIdxCache;
+}
 function walkFind(list,id){for(let i=0;i<list.length;i++){const b=list[i];if(b.id===id)return{b,list,i};const r=walkFind(b.c,id)||walkFind(b.e,id);if(r)return r}return null}
 function commit(){hist.push(JSON.stringify(ws));if(hist.length>60)hist.shift()}
 function saveWS(){store.set('pyblok-ws2',ws)}
@@ -1408,7 +1605,27 @@ function labelHTML(L,f,editable){
   }).join('');
 }
 function renderPalette(){
-  $('#palette').classList.toggle('cat-open',catOpen);
+  const rawQ=palQuery.trim();
+  const isSearch=rawQ.length>0;
+  $('#palette').classList.toggle('cat-open',!isSearch&&catOpen);
+  $('#palette').classList.toggle('search-open',isSearch);
+  const clrBtn=$('#palSearchClr');if(clrBtn)clrBtn.hidden=!isSearch;
+  if(isSearch){
+    const idx=getBlkSearchIndex();
+    const termsTr=rawQ.toLocaleLowerCase('tr-TR').split(/\s+/).filter(Boolean);
+    const termsFold=trFold(rawQ).split(/\s+/).filter(Boolean);
+    const matches=Object.entries(B).filter(([k])=>{
+      const rec=idx.get(k);if(!rec)return false;
+      return termsTr.every((t,ti)=>rec.tr.includes(t)||rec.fold.includes(termsFold[ti]));
+    });
+    $('#cats').innerHTML=`<div class="cat-bar"><button class="cat-back" data-clear-search title="Aramayı temizle (Esc)" aria-label="Aramayı temizle">←</button><span class="pal-srch-lbl">“${esc(rawQ)}”</span><span class="cat-n">${matches.length} blok</span></div>`;
+    $('#palList').innerHTML=matches.length?matches.map(([k,D])=>{
+      const f=Object.fromEntries(D.L.filter(p=>typeof p==='object').map(p=>[p.f,p.d]));
+      const cn=CATS[D.cat]?CATS[D.cat].n:D.cat;
+      return `<div class="blk pal-block ${D.c?'cblk':''}" data-type="${k}" style="--c:${CATS[D.cat].c}" title="${esc('['+cn+'] '+D.py(f))}">${labelHTML(D.L,null,false)}</div>`;
+    }).join(''):`<p class="pal-empty">“${esc(rawQ)}” ile eşleşen blok bulunamadı.</p>`;
+    return;
+  }
   if(!catOpen){
     $('#cats').innerHTML=GROUPS.map(([g,cs])=>`<div class="grp">${g}</div>`+cs.map(k=>`<button data-cat="${k}" class="${k===curCat?'on':''}" style="--c:${CATS[k].c}" title="${CATS[k].n} bloklarını göster">${CATS[k].n}</button>`).join('')).join('');
     $('#palList').innerHTML='';
@@ -1583,7 +1800,14 @@ document.addEventListener('keydown',e=>{
   else if(e.altKey&&k==='arrowdown'){e.preventDefault();blkMove(selBlk,1)}
   else if(k==='escape')selectBlk(null);
 });
+function clearPalSearch(focusInput){
+  palQuery='';const inp=$('#palSearch');if(inp){inp.value='';if(focusInput)inp.focus()}
+  renderPalette();
+}
+if($('#palSearch'))$('#palSearch').addEventListener('input',e=>{palQuery=e.target.value;renderPalette();$('#palList').scrollTop=0});
+if($('#palSearchClr'))$('#palSearchClr').addEventListener('click',()=>clearPalSearch(true));
 $('#cats').addEventListener('click',e=>{
+  if(e.target.closest('[data-clear-search]')){clearPalSearch(true);return}
   if(e.target.closest('[data-back]')){
     const prev=curCat;catOpen=false;renderPalette();
     const btn=$(`#cats button[data-cat="${prev}"]`);if(btn)btn.focus();
@@ -1592,7 +1816,12 @@ $('#cats').addEventListener('click',e=>{
   const b=e.target.closest('button[data-cat]');
   if(b){curCat=b.dataset.cat;catOpen=true;renderPalette();$('#palList').scrollTop=0;const bk=$('#cats .cat-back');if(bk)bk.focus()}
 });
-$('#palette').addEventListener('keydown',e=>{if(e.key==='Escape'&&catOpen){e.preventDefault();catOpen=false;renderPalette();const btn=$(`#cats button[data-cat="${curCat}"]`);if(btn)btn.focus()}});
+$('#palette').addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    if(palQuery.trim()){e.preventDefault();clearPalSearch(true);return}
+    if(catOpen){e.preventDefault();catOpen=false;renderPalette();const btn=$(`#cats button[data-cat="${curCat}"]`);if(btn)btn.focus()}
+  }
+});
 $('#undoBtn').onclick=()=>{if(!hist.length)return;ws=JSON.parse(hist.pop());renderWS()};
 $('#clearBtn').onclick=()=>{if(!ws.length)return;commit();ws=[];renderWS()};
 $('#presetSel').innerHTML='<option value="">📂 Hazır örnek yükle…</option>'+Object.entries(PRESETS).map(([k,p])=>`<option value="${k}">${p.n}</option>`).join('');
@@ -1602,7 +1831,7 @@ $$('.seg button').forEach(b=>b.onclick=()=>{genMode=b.dataset.gen;$$('.seg butto
 $('#runB').onclick=()=>{const code=genFull(ws);const known=blkSrc&&PRESETS[blkSrc]&&code===presetCode(blkSrc)?PRESETS[blkSrc].out:null;runPython(code,'outB','stageB',known)};
 $('#stopB').onclick=stopPython;
 $('#copyPy').onclick=()=>copyText(genFull(ws),$('#copyPy'));
-$('#toEditor').onclick=()=>{setEditor(genFull(ws));if(blkSrc&&genFull(ws)===presetCode(blkSrc))edSrc={preset:blkSrc,code:ed.value};location.hash='kod'};
+$('#toEditor').onclick=()=>{setEditor(genFull(ws));if(blkSrc&&genFull(ws)===presetCode(blkSrc)){edSrc={preset:blkSrc,code:ed.value};const t=getActiveTab();if(t)t.src=edSrc;saveTabsStore()}location.hash='kod'};
 $('#zipB').onclick=()=>zipProject(genFull(ws),$('#zipB'));
 $('#aiExpB').onclick=()=>askAI('explain',genFull(ws),$('#outB').innerText,$('#aiB'));
 function copyText(t,btn){
@@ -1611,31 +1840,1203 @@ function copyText(t,btn){
 }
 function fallbackCopy(t,done){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
 
-/* ================= KOD EDİTÖRÜ ================= */
-const ed=$('#ed'),edHl=$('#edHl'),gut=$('#gut');
-let edSrc=null;
-function refreshEditor(){
-  edHl.innerHTML=hl(ed.value)+'\n ';
-  const n=ed.value.split('\n').length;let g='';for(let i=1;i<=n;i++)g+=i+'\n';gut.textContent=g;
-  syncScroll();store.set('pyblok-code',ed.value);
-}
-function syncScroll(){edHl.scrollTop=ed.scrollTop;edHl.scrollLeft=ed.scrollLeft;gut.scrollTop=ed.scrollTop}
-function setEditor(code){ed.value=code;edSrc=null;refreshEditor();$('#explain').innerHTML='';$('#aiK').className='ai';$('#outK').innerHTML=''}
-function loadExample(k){const e=EX[k];setEditor(exCode(k));edSrc={key:k,code:ed.value}}
-ed.addEventListener('input',refreshEditor);
-ed.addEventListener('scroll',syncScroll);
-function insertAt(text,s,e2){ed.setRangeText(text,s,e2,'end');refreshEditor()}
-ed.addEventListener('keydown',e=>{
-  const s=ed.selectionStart,en=ed.selectionEnd,v=ed.value;
-  if(e.key==='Tab'){
-    e.preventDefault();const ls=v.lastIndexOf('\n',s-1)+1;
-    if(e.shiftKey){if(v.slice(ls,ls+4)==='    '){ed.setRangeText('',ls,ls+4,'preserve');ed.selectionStart=ed.selectionEnd=Math.max(ls,s-4);refreshEditor()}}
-    else insertAt('    ',s,en);
-  }else if(e.key==='Enter'){
-    e.preventDefault();const ls=v.lastIndexOf('\n',s-1)+1;const line=v.slice(ls,s);
-    let ind=(line.match(/^ */)||[''])[0];if(/:\s*(#.*)?$/.test(line))ind+='    ';
-    insertAt('\n'+ind,s,en);
+/* ================= KOD EDİTÖRÜ (Ortak VS Code IDE Motoru, Çoklu Sekme ve Değişken İzleyici) ================= */
+const THEME_NAMES={darkplus:'VS Code Dark+',onedark:'One Dark',monokai:'Monokai',dracula:'Dracula',catppuccin:'Catppuccin',githublight:'GitHub Açık'};
+const ED_PAIRS={'(':')','[':']','{':'}','"':'"',"'":"'"};
+const ED_CLOSERS=new Set([')',']','}']);
+
+/* --- IntelliSense Sözlüğü --- */
+const AC_KW=[
+  ['def','anahtar','Fonksiyon tanımlar'],['class','anahtar','Sınıf (OOP) tanımlar'],
+  ['for','anahtar','Döngü başlatır'],['while','anahtar','Koşullu döngü başlatır'],
+  ['if','anahtar','Koşul kontrolü'],['elif','anahtar','Alternatif koşul kontrolü'],
+  ['else','anahtar','Koşul sağlanmazsa çalışır'],['return','anahtar','Fonksiyondan değer döndürür'],
+  ['import','anahtar','Modül içe aktarır'],['from','anahtar','Modülden belirli öğe alır'],
+  ['as','anahtar','Takma ad (alias) verir'],['try','anahtar','Hata yakalama bloğu başlatır'],
+  ['except','anahtar','Oluşan hatayı yakalar'],['finally','anahtar','Her durumda çalışacak blok'],
+  ['raise','anahtar','Hata (istisna) fırlatır'],['with','anahtar','Bağlam yöneticisi (ör. dosya)'],
+  ['in','anahtar','Üyelik / döngü operatörü'],['not','anahtar','Mantıksal değil'],
+  ['and','anahtar','Mantıksal ve'],['or','anahtar','Mantıksal veya'],
+  ['is','anahtar','Kimlik karşılaştırması'],['lambda','anahtar','Tek satırlık anonim fonksiyon'],
+  ['break','anahtar','Döngüyü sonlandırır'],['continue','anahtar','Sonraki döngü turuna geçer'],
+  ['pass','anahtar','Boş yer tutucu işlem'],['True','anahtar','Mantıksal doğru sabiti'],
+  ['False','anahtar','Mantıksal yanlış sabiti'],['None','anahtar','Boş / tanımsız değer sabiti'],
+  ['global','anahtar','Global değişkene erişir'],['nonlocal','anahtar','Üst kapsam değişkenine erişir'],
+  ['yield','anahtar','Üreteç (generator) değeri üretir'],['assert','anahtar','Koşul doğrulaması yapar'],
+  ['del','anahtar','Değişken veya eleman siler']
+].map(([w,tag,desc])=>({label:w,insert:w,kind:'kw',tag,desc,cursorOffset:0}));
+
+const AC_BI=[
+  ['print','Ekrana değer yazdırır'],['input','Kullanıcıdan metin girdisi alır'],
+  ['len','Uzunluk / eleman sayısı döndürür'],['range','Sayı aralığı üretir'],
+  ['int','Tam sayıya dönüştürür'],['float','Ondalıklı sayıya dönüştürür'],
+  ['str','Metne (string) dönüştürür'],['bool','Mantıksal değere dönüştürür'],
+  ['list','Liste oluşturur veya çevirir'],['dict','Sözlük oluşturur'],
+  ['set','Tekrarsız küme oluşturur'],['tuple','Değiştirilemez demet oluşturur'],
+  ['sum','Elemanların toplamını hesaplar'],['min','En küçük değeri bulur'],
+  ['max','En büyük değeri bulur'],['sorted','Sıralanmış yeni liste döndürür'],
+  ['enumerate','Sıra numarası ve eleman çifti üretir'],['zip','Dizileri karşılıklı eşleştirir'],
+  ['abs','Sayının mutlak değerini alır'],['round','Ondalıklı sayıyı yuvarlar'],
+  ['type','Nesnenin veri tipini döndürür'],['isinstance','Veri tipi kontrolü yapar'],
+  ['map','Her elemana fonksiyon uygular'],['filter','Koşula uyan elemanları süzer'],
+  ['reversed','Diziyi ters sırada gezer'],['any','En az biri True ise True döner'],
+  ['all','Tümü True ise True döner'],['open','Dosya açar'],
+  ['ord','Karakterin Unicode kodunu verir'],['chr','Unicode kodunun karakterini verir'],
+  ['pow','Üs alma işlemi yapar'],['divmod','Bölüm ve kalanı demet döndürür'],
+  ['super','Üst sınıf metotlarına erişir']
+].map(([w,desc])=>({label:w,insert:w,kind:'bi',tag:'yerleşik',desc,cursorOffset:0}));
+
+const AC_METHODS=[
+  ['append','Listenin sonuna eleman ekler',1],['extend','Listeye başka dizi elemanlarını ekler',1],
+  ['insert','Belirtilen indekse eleman ekler',1],['remove','İlk eşleşen elemanı listeden siler',1],
+  ['pop','Elemanı çıkarıp döndürür',1],['sort','Listeyi yerinde sıralar',0],
+  ['reverse','Listeyi yerinde ters çevirir',0],['clear','Tüm elemanları temizler',0],
+  ['copy','Yüzeysel kopya oluşturur',0],['count','Değerin kaç kez geçtiğini sayar',1],
+  ['index','Değerin ilk indeksini döndürür',1],['split','Metni ayırıcıya göre listeye böler',1],
+  ['join','Dizi elemanlarını metinle birleştirir',1],['upper','Tüm harfleri büyütür',0],
+  ['lower','Tüm harfleri küçültür',0],['title','Kelimelerin ilk harfini büyütür',0],
+  ['capitalize','Sadece ilk harfi büyütür',0],['strip','Kenardaki boşlukları temizler',0],
+  ['lstrip','Soldaki boşlukları temizler',0],['rstrip','Sağdaki boşlukları temizler',0],
+  ['replace','Eski alt metni yenisiyle değiştirir',1],['find','Alt metnin konumunu bulur (yoksa -1)',1],
+  ['startswith','Belirtilen önek ile başlıyor mu?',1],['endswith','Belirtilen sonek ile bitiyor mu?',1],
+  ['isdigit','Yalnızca rakamlardan mı oluşuyor?',0],['isalpha','Yalnızca harflerden mi oluşuyor?',0],
+  ['format','Şablon metni biçimlendirir',1],['get','Anahtar değerini güvenli okur',1],
+  ['items','(anahtar, değer) çiftlerini döndürür',0],['keys','Sözlük anahtarlarını döndürür',0],
+  ['values','Sözlük değerlerini döndürür',0],['update','Sözlüğü yeni çiftlerle günceller',1],
+  ['setdefault','Anahtar yoksa varsayılan atar',1],['add','Kümeye eleman ekler',1],
+  ['discard','Kümeden elemanı hata vermeden siler',1]
+].map(([w,desc,hasArg])=>({name:w,label:'.'+w+'()',insert:w+'()',kind:'mt',tag:'metot',desc,cursorOffset:hasArg?-1:0}));
+
+/* --- Parametre İpuçları (Signature Help) Sözlüğü --- */
+const SIG_HELP={
+  print:{params:['*değerler','sep=" "','end="\\n"'],desc:'Değerleri ekrana yazdırır. sep: değerler arası ayırıcı, end: satır sonu karakteri.'},
+  range:{params:['başlangıç_veya_bitiş','bitiş','adım=1'],desc:'Tam sayı dizisi üretir (bitiş değeri dahil değildir). Ör: range(5) veya range(1, 10, 2).'},
+  input:{params:['istem=""'],desc:'Kullanıcıdan metin (str) girdisi alır. Sayı okumak için int(input(...)) kullanın.'},
+  round:{params:['sayı','basamak=0'],desc:'Ondalıklı sayıyı belirtilen ondalık basamak sayısına yuvarlar.'},
+  enumerate:{params:['dizi','başlangıç=0'],desc:'Diziyi (sıra_no, eleman) çiftleri hâlinde numaralandırarak gezer.'},
+  sorted:{params:['dizi','key=None','reverse=False'],desc:'Elemanları sıralayıp yeni liste döndürür. reverse=True büyükten küçüğe sıralar.'},
+  len:{params:['nesne'],desc:'Metin, liste, demet, küme veya sözlükteki eleman/karakter sayısını döndürür.'},
+  int:{params:['değer=0','taban=10'],desc:'Metin veya ondalıklı sayıyı tam sayıya (int) dönüştürür.'},
+  float:{params:['değer=0.0'],desc:'Metin veya tam sayıyı ondalıklı sayıya (float) dönüştürür.'},
+  str:{params:['nesne=""'],desc:'Verilen değeri metin (string) tipine dönüştürür.'},
+  bool:{params:['değer=False'],desc:'Değerin mantıksal karşılığını (True ya da False) döndürür.'},
+  list:{params:['yinelenebilir=()'],desc:'Verilen diziyi veya aralığı değiştirilebilir listeye dönüştürür.'},
+  dict:{params:['**anahtar_değer'],desc:'Anahtar-değer çiftlerinden yeni sözlük oluşturur.'},
+  set:{params:['yinelenebilir=()'],desc:'Tekrarsız elemanlardan oluşan küme (set) oluşturur.'},
+  tuple:{params:['yinelenebilir=()'],desc:'Değiştirilemez demet (tuple) oluşturur.'},
+  sum:{params:['dizi','başlangıç=0'],desc:'Dizideki tüm sayıların toplamını döndürür.'},
+  min:{params:['dizi_veya_değerler','key=None'],desc:'En küçük elemanı döndürür.'},
+  max:{params:['dizi_veya_değerler','key=None'],desc:'En büyük elemanı döndürür.'},
+  zip:{params:['*diziler'],desc:'Birden fazla dizinin aynı sıradaki elemanlarını demet olarak eşleştirir.'},
+  abs:{params:['sayı'],desc:'Sayının mutlak (pozitif) değerini döndürür.'},
+  type:{params:['nesne'],desc:'Nesnenin veri tipini döndürür.'},
+  isinstance:{params:['nesne','tip'],desc:'Nesne belirtilen veri tipindeyse True döndürür.'},
+  map:{params:['fonksiyon','dizi'],desc:'Dizideki her elemana verilen fonksiyonu uygular.'},
+  filter:{params:['koşul_fonk','dizi'],desc:'Fonksiyonun True döndürdüğü elemanları süzer.'},
+  open:{params:['dosya_adı','kip="r"','encoding="utf-8"'],desc:'Dosya açar ("r": okuma, "w": yazma, "a": sona ekleme).'},
+  pow:{params:['taban','üs','mod=None'],desc:'Tabanın belirtilen kuvvetini hesaplar.'},
+  divmod:{params:['bölünen','bölen'],desc:'(bölüm, kalan) sonuçlarını tek seferde demet olarak döndürür.'},
+  append:{params:['eleman'],desc:'Listenin sonuna yeni bir eleman ekler.'},
+  insert:{params:['indeks','eleman'],desc:'Listenin belirtilen indeksine eleman ekler.'},
+  pop:{params:['indeks=-1'],desc:'Belirtilen indeksteki (varsayılan: son) elemanı çıkarıp döndürür.'},
+  split:{params:['ayırıcı=None','en_çok=-1'],desc:'Metni ayırıcıya göre parçalayıp liste döndürür.'},
+  join:{params:['dizi'],desc:'Metin dizisinin elemanlarını bu ayırıcı metinle birleştirir.'},
+  replace:{params:['eski','yeni','adet=-1'],desc:'Metin içindeki eski ifadeleri yenisiyle değiştirir.'},
+  get:{params:['anahtar','varsayılan=None'],desc:'Sözlükten anahtarı okur; anahtar yoksa hata vermeden varsayılanı döndürür.'}
+};
+
+/* --- Yardımcı: Yorum/String Maskeleme, Sembol Çözümleme ve Piksel Ölçümü --- */
+function maskCodeStrings(code){
+  let out='',i=0,n=code.length;
+  while(i<n){
+    const c=code[i];
+    if(c==='#'){const e=code.indexOf('\n',i);const end=e<0?n:e;out+=' '.repeat(end-i);i=end;continue}
+    if(c==='"'||c==="'"){
+      const tri=code.startsWith(c+c+c,i);const q=tri?c+c+c:c,ql=q.length;
+      out+=' '.repeat(ql);i+=ql;
+      while(i<n){
+        if(code[i]==='\\'){out+=code[i+1]==='\n'?' \n':'  ';i+=2;continue}
+        if(code.startsWith(q,i)){out+=' '.repeat(ql);i+=ql;break}
+        if(!tri&&code[i]==='\n')break;
+        out+=code[i]==='\n'?'\n':' ';i++;
+      }
+      continue;
+    }
+    out+=c;i++;
   }
+  return out;
+}
+
+function inCommentOrPlainString(code,pos){
+  let i=0;
+  while(i<pos){
+    const c=code[i];
+    if(c==='#'){const e=code.indexOf('\n',i);if(e<0||e>=pos)return true;i=e+1;continue}
+    const pm=code.slice(i,i+4).match(/^([rRbBuUfF]{1,2})?(["'])/);
+    if(pm&&(!i||!/[\wğüşıöçĞÜŞİÖÇ]/.test(code[i-1]))){
+      const pre=pm[1]||'',q=pm[2],isF=/[fF]/.test(pre),raw=/[rR]/.test(pre);
+      const st=i+pre.length,tri=code.startsWith(q+q+q,st),qs=tri?q+q+q:q;
+      let j=st+qs.length,braceDepth=0;
+      while(j<code.length){
+        if(!raw&&code[j]==='\\'&&braceDepth===0){j+=2;continue}
+        if(isF&&code[j]==='{'){if(code[j+1]==='{'){j+=2;continue}braceDepth++;j++;continue}
+        if(isF&&code[j]==='}'&&braceDepth>0){braceDepth--;j++;continue}
+        if(braceDepth===0&&code.startsWith(qs,j)){j+=qs.length;break}
+        if(!tri&&braceDepth===0&&code[j]==='\n')break;
+        j++;
+      }
+      if(pos>=st+qs.length&&pos<j-(code.startsWith(qs,j-qs.length)?qs.length:0))return braceDepth===0;
+      if(j>i){if(pos<j)return braceDepth===0;i=j;continue}
+    }
+    i++;
+  }
+  return false;
+}
+
+function parseUserSymbols(code,exS,exE){
+  const clean=maskCodeStrings(code);
+  const syms=new Map(),userSigs={},attrs=new Set();
+  const ID=/^[A-Za-z_ğüşıöçĞÜŞİÖÇ][\wğüşıöçĞÜŞİÖÇ]*$/;
+  const add=(name,idx,kind,tag,desc)=>{
+    if(!name||!ID.test(name)||KW.has(name)||BI.has(name)||name==='self'||name==='cls')return;
+    if(idx>=exS&&idx+name.length<=exE)return;
+    if(!syms.has(name)||kind==='fn'||kind==='cl')syms.set(name,{label:name,insert:name,kind,tag,desc,cursorOffset:0});
+  };
+  let m,re;
+  re=/\bdef\s+([A-Za-z_ğüşıöçĞÜŞİÖÇ][\wğüşıöçĞÜŞİÖÇ]*)\s*\(([^)]*)\)/g;
+  while((m=re.exec(clean))){
+    const fn=m[1],fnIdx=m.index+m[0].indexOf(fn),rawP=code.slice(m.index+m[0].indexOf('(')+1,m.index+m[0].lastIndexOf(')')).trim();
+    const ps=rawP?rawP.split(',').map(s=>s.trim()).filter(Boolean):[];
+    const dispP=ps.filter(p=>p!=='self'&&p!=='cls');
+    add(fn,fnIdx,'fn','fonksiyon',`def ${fn}(${dispP.join(', ')})`);
+    userSigs[fn]={params:dispP.length?dispP:[''],desc:`Bu dosyada tanımlanan “${fn}” fonksiyonu.`};
+    ps.forEach(p=>{const pn=p.replace(/^\*+/,'').split(/[:=]/)[0].trim();if(pn&&pn!=='self'&&pn!=='cls')add(pn,-1,'vr','değişken',`“${fn}” fonksiyon parametresi`)});
+  }
+  re=/\bclass\s+([A-Za-z_ğüşıöçĞÜŞİÖÇ][\wğüşıöçĞÜŞİÖÇ]*)/g;
+  while((m=re.exec(clean)))add(m[1],m.index+m[0].indexOf(m[1]),'cl','sınıf','Kullanıcı tanımlı sınıf');
+  re=/(?:^|\n)[ \t]*import[ \t]+([^\n]+)/g;
+  while((m=re.exec(clean))){
+    m[1].split(',').forEach(part=>{
+      const asM=part.trim().match(/^([A-Za-z_][\w.]*)(?:\s+as\s+([A-Za-z_]\w*))?/);
+      if(asM){const nm=asM[2]||asM[1].split('.')[0];add(nm,-1,'md','modül','İçe aktarılan modül')}
+    });
+  }
+  re=/(?:^|\n)[ \t]*from[ \t]+([A-Za-z_][\w.]*)[ \t]+import[ \t]+([^\n]+)/g;
+  while((m=re.exec(clean))){
+    m[2].split(',').forEach(part=>{
+      const asM=part.trim().match(/^([A-Za-z_]\w*)(?:\s+as\s+([A-Za-z_]\w*))?/);
+      if(asM)add(asM[2]||asM[1],-1,'md','modül',`${m[1]} modülünden içe aktarıldı`);
+    });
+  }
+  re=/\bfor[ \t]+([^:\n]+?)[ \t]+in\b/g;
+  while((m=re.exec(clean))){
+    m[1].split(',').forEach(v=>{const vn=v.replace(/[()[\]]/g,'').trim();add(vn,m.index,'vr','değişken','Döngü değişkeni')});
+  }
+  re=/\b(?:with|except)\b[^\n:]*?\bas[ \t]+([A-Za-z_ğüşıöçĞÜŞİÖÇ][\wğüşıöçĞÜŞİÖÇ]*)/g;
+  while((m=re.exec(clean)))add(m[1],m.index+m[0].lastIndexOf(m[1]),'vr','değişken','Bağlam / hata değişkeni');
+  re=/(?:^|[;\n])[ \t]*([A-Za-z_ğüşıöçĞÜŞİÖÇ][\wğüşıöçĞÜŞİÖÇ]*(?:[ \t]*,[ \t]*[A-Za-z_ğüşıöçĞÜŞİÖÇ][\wğüşıöçĞÜŞİÖÇ]*)*)[ \t]*(?::[^=\n]+)?=(?!=)/g;
+  while((m=re.exec(clean))){
+    let pos=m.index;
+    m[1].split(',').forEach(v=>{const vn=v.trim();const off=code.indexOf(vn,pos);if(off>=0)pos=off+vn.length;add(vn,off,'vr','değişken','Tanımlı değişken')});
+  }
+  re=/\bself\.([A-Za-z_ğüşıöçĞÜŞİÖÇ][\wğüşıöçĞÜŞİÖÇ]*)[ \t]*=/g;
+  while((m=re.exec(clean)))if(ID.test(m[1]))attrs.add(m[1]);
+  return{items:[...syms.values()],userSigs,attrs:[...attrs]};
+}
+
+function findActiveCall(code,pos){
+  const clean=maskCodeStrings(code.slice(0,pos));
+  let depthP=0,depthB=0,depthC=0,commas=0;
+  for(let i=clean.length-1;i>=0;i--){
+    const ch=clean[i];
+    if(ch===')')depthP++;
+    else if(ch===']')depthB++;
+    else if(ch==='}')depthC++;
+    else if(ch==='['){if(depthB>0)depthB--}
+    else if(ch==='{'){if(depthC>0)depthC--}
+    else if(ch===','&&depthP===0&&depthB===0&&depthC===0)commas++;
+    else if(ch==='('){
+      if(depthP>0){depthP--;continue}
+      const pre=clean.slice(0,i);
+      const m=pre.match(/([A-Za-z_ğüşıöçĞÜŞİÖÇ][\wğüşıöçĞÜŞİÖÇ]*)\s*$/);
+      if(!m)return null;
+      return{fn:m[1],argIdx:commas,openPos:i};
+    }
+  }
+  return null;
+}
+
+let measureCanvas=null;
+function caretCoordsFor(ta,shell,pos){
+  const v=ta.value.slice(0,pos),lines=v.split('\n');
+  const row=lines.length-1,colTxt=lines[row].replace(/\t/g,'    ');
+  const cs=getComputedStyle(ta);
+  const padL=parseFloat(cs.paddingLeft)||12,padT=parseFloat(cs.paddingTop)||12;
+  const fs=parseFloat(cs.fontSize)||16,lh=parseFloat(cs.lineHeight)||(fs*1.6);
+  if(!measureCanvas)measureCanvas=document.createElement('canvas');
+  const ctx=measureCanvas.getContext('2d');
+  ctx.font=`${cs.fontWeight||'400'} ${cs.fontSize} ${cs.fontFamily}`;
+  const tw=ctx.measureText(colTxt).width;
+  const er=ta.getBoundingClientRect(),sr=shell.getBoundingClientRect();
+  return{
+    x:(er.left-sr.left)+padL+tw-ta.scrollLeft,
+    y:(er.top-sr.top)+padT+row*lh-ta.scrollTop,
+    lh,row:row+1,col:lines[row].length+1,sr,er
+  };
+}
+
+function maskForBrackets(code){
+  let out='',i=0,n=code.length;
+  while(i<n){
+    const c=code[i];
+    if(c==='#'){const e=code.indexOf('\n',i),end=e<0?n:e;out+=' '.repeat(end-i);i=end;continue}
+    const pm=code.slice(i,i+4).match(/^([rRbBuUfF]{1,2})?(["'])/);
+    if(pm&&(!i||!/[\wğüşıöçĞÜŞİÖÇ]/.test(code[i-1]))){
+      const pre=pm[1]||'',q=pm[2],isF=/[fF]/.test(pre),raw=/[rR]/.test(pre);
+      const st=i+pre.length,tri=code.startsWith(q+q+q,st),qs=tri?q+q+q:q;
+      out+=' '.repeat(pre.length+qs.length);
+      let j=st+qs.length,bDepth=0;
+      while(j<n){
+        if(!raw&&code[j]==='\\'&&bDepth===0){out+=code[j+1]==='\n'?' \n':'  ';j+=2;continue}
+        if(isF&&code[j]==='{'&&code[j+1]==='{'&&bDepth===0){out+='  ';j+=2;continue}
+        if(isF&&code[j]==='}'&&code[j+1]==='}'&&bDepth===0){out+='  ';j+=2;continue}
+        if(isF&&code[j]==='{'){bDepth++;out+='{';j++;continue}
+        if(isF&&code[j]==='}'&&bDepth>0){bDepth--;out+='}';j++;continue}
+        if(bDepth===0&&code.startsWith(qs,j)){out+=' '.repeat(qs.length);j+=qs.length;break}
+        if(!tri&&bDepth===0&&code[j]==='\n')break;
+        out+=(bDepth>0)?code[j]:(code[j]==='\n'?'\n':' ');j++;
+      }
+      i=j;continue;
+    }
+    out+=c;i++;
+  }
+  return out;
+}
+
+const BRK_OPEN={'(':')','[':']','{':'}'},BRK_CLOSE={')':'(',']':'[','}':'{'};
+function findMatchingBracket(code,pos){
+  if(!code)return null;
+  const clean=maskForBrackets(code);
+  let idx=-1;
+  if(pos>0&&(BRK_OPEN[clean[pos-1]]||BRK_CLOSE[clean[pos-1]]))idx=pos-1;
+  else if(pos<clean.length&&(BRK_OPEN[clean[pos]]||BRK_CLOSE[clean[pos]]))idx=pos;
+  if(idx<0)return null;
+  const ch=clean[idx];
+  if(BRK_OPEN[ch]){
+    const target=BRK_OPEN[ch];let d=1;
+    for(let i=idx+1;i<clean.length;i++){
+      if(clean[i]===ch)d++;
+      else if(clean[i]===target){if(--d===0)return new Set([idx,i])}
+    }
+  }else{
+    const target=BRK_CLOSE[ch];let d=1;
+    for(let i=idx-1;i>=0;i--){
+      if(clean[i]===ch)d++;
+      else if(clean[i]===target){if(--d===0)return new Set([i,idx])}
+    }
+  }
+  return null;
+}
+
+/* --- Yeniden Kullanılabilir VS Code IDE Denetleyicisi (#ed ve #gvEd için DRY) --- */
+function createCodeIDE(cfg){
+  const {shell,ta,hlEl,gutEl,bgEl,acEl,sigEl,errTipEl,statusEls,onRun,onUserEdit,onRefresh}=cfg;
+  let err=null,traceLn=null,acList=[],acIdx=0,acCtx=null,hasFocus=false,lastBrkKey='';
+
+  function getActiveLine(){
+    if(!hasFocus||ta.selectionStart!==ta.selectionEnd)return -1;
+    return ta.value.slice(0,ta.selectionStart).split('\n').length;
+  }
+
+  function computeBrkSet(){
+    if(!hasFocus||ta.selectionStart!==ta.selectionEnd)return null;
+    return findMatchingBracket(ta.value,ta.selectionStart);
+  }
+
+  function renderHl(force){
+    const bSet=computeBrkSet();
+    const key=bSet?[...bSet].join(':'):'';
+    if(!force&&key===lastBrkKey)return;
+    lastBrkKey=key;
+    hlEl.innerHTML=hl(ta.value,bSet)+'\n ';
+  }
+
+  function renderLayers(){
+    const n=ta.value.split('\n').length,curLn=getActiveLine();
+    let gHtml='',bgHtml='';
+    for(let i=1;i<=n;i++){
+      const isE=err&&err.line===i,isT=traceLn===i,isC=!isE&&!isT&&curLn===i;
+      if(isE)gHtml+=`<span class="gut-ln is-err" data-errln="${i}" title="${esc(err.msg)}">● ${i}</span>`;
+      else if(isT)gHtml+=`<span class="gut-ln is-trace" title="İzlenen satır ${i}">▶ ${i}</span>`;
+      else gHtml+=`<span class="gut-ln${isC?' is-cur':''}">${i}</span>`;
+      bgHtml+=`<div class="ed-bg-ln${isE?' is-err':''}${isT?' is-trace':''}${isC?' is-cur':''}"></div>`;
+    }
+    gutEl.innerHTML=gHtml+'<span class="gut-ln"> </span>';
+    if(bgEl)bgEl.innerHTML=bgHtml+'<div class="ed-bg-ln"></div>';
+  }
+
+  function updateCursorVisuals(){
+    renderLayers();
+    renderHl(false);
+    updateStatus();
+  }
+
+  function syncScroll(){
+    hlEl.scrollTop=ta.scrollTop;hlEl.scrollLeft=ta.scrollLeft;
+    gutEl.scrollTop=ta.scrollTop;
+    if(bgEl){bgEl.scrollTop=ta.scrollTop;bgEl.scrollLeft=ta.scrollLeft}
+  }
+
+  function updateStatus(){
+    if(!statusEls||!statusEls.posEl)return;
+    const v=ta.value,s=ta.selectionStart||0,en=ta.selectionEnd||0;
+    const before=v.slice(0,s).split('\n');
+    const row=before.length,col=before[row-1].length+1,total=v.split('\n').length;
+    const selLen=Math.abs(en-s);
+    statusEls.posEl.textContent=`Satır ${row}, Sütun ${col}`+(selLen?` (${selLen} seçili)`:'');
+    if(statusEls.lnEl)statusEls.lnEl.textContent=`Toplam ${total} satır`;
+    if(statusEls.thEl){const th=(typeof viewSet!=='undefined'&&viewSet.theme)||document.documentElement.dataset.ctheme||'darkplus';statusEls.thEl.textContent=THEME_NAMES[th]||th}
+    if(statusEls.fileEl&&typeof getActiveTabName==='function')statusEls.fileEl.textContent=getActiveTabName();
+    if(statusEls.errBtn){
+      if(err){statusEls.errBtn.hidden=false;statusEls.errBtn.textContent=`✖ Satır ${err.line} hatası`;statusEls.errBtn.title=err.msg}
+      else statusEls.errBtn.hidden=true;
+    }
+  }
+
+  function refresh(){
+    renderHl(true);
+    renderLayers();
+    syncScroll();
+    updateStatus();
+    if(onRefresh)onRefresh(ta.value);
+  }
+
+  function showErrTip(line){
+    if(!errTipEl)return;
+    if(!err||err.line!==line){errTipEl.hidden=true;return}
+    const cs=getComputedStyle(ta),padT=parseFloat(cs.paddingTop)||12,fs=parseFloat(cs.fontSize)||16,lh=parseFloat(cs.lineHeight)||(fs*1.6);
+    const er=ta.getBoundingClientRect(),sr=shell.getBoundingClientRect();
+    const y=(er.top-sr.top)+padT+(err.line-1)*lh-ta.scrollTop;
+    errTipEl.innerHTML=`<b>✖ Satır ${err.line}:</b> ${esc(err.msg)}`;
+    errTipEl.hidden=false;
+    const top=y+lh+4;
+    errTipEl.style.left=Math.max(8,(er.left-sr.left)+12)+'px';
+    errTipEl.style.top=Math.max(4,Math.min(sr.height-errTipEl.offsetHeight-8,top))+'px';
+  }
+
+  function setError(line,msg){
+    const total=Math.max(1,ta.value.split('\n').length);
+    err={line:Math.max(1,Math.min(total,line)),msg:String(msg||'Hata')};
+    renderLayers();updateStatus();
+  }
+  function clearError(){
+    if(!err)return;
+    err=null;if(errTipEl)errTipEl.hidden=true;
+    renderLayers();updateStatus();
+  }
+  function scrollToLine(line,focusCaret){
+    const lines=ta.value.split('\n');
+    const cl=Math.max(1,Math.min(lines.length,line));
+    const cs=getComputedStyle(ta),lh=parseFloat(cs.lineHeight)||25.6;
+    const targetY=(cl-1)*lh;
+    if(targetY<ta.scrollTop+lh||targetY>ta.scrollTop+ta.clientHeight-lh*2.2){
+      ta.scrollTop=Math.max(0,targetY-ta.clientHeight*0.35);
+      syncScroll();
+    }
+    if(focusCaret){
+      let pos=0;for(let i=0;i<cl-1;i++)pos+=lines[i].length+1;
+      ta.focus();ta.selectionStart=ta.selectionEnd=pos;updateStatus();
+    }
+  }
+  function setTraceLine(line){
+    traceLn=line?Math.max(1,Math.min(ta.value.split('\n').length,line)):null;
+    renderLayers();
+    if(traceLn)scrollToLine(traceLn,false);
+  }
+  function clearTraceLine(){if(traceLn==null)return;traceLn=null;renderLayers()}
+
+  function closeAc(){acList=[];acIdx=0;acCtx=null;if(acEl)acEl.hidden=true}
+  function closeSig(){if(sigEl)sigEl.hidden=true}
+  function closePopups(){closeAc();closeSig();if(errTipEl)errTipEl.hidden=true}
+
+  function renderAc(){
+    if(!acList.length||!acEl){closeAc();return}
+    const qLow=acCtx?acCtx.prefix.toLowerCase():'';
+    acEl.innerHTML=acList.map((it,i)=>{
+      let lbl=esc(it.label);
+      if(qLow){
+        const raw=it.label,idx=raw.toLowerCase().indexOf(qLow);
+        if(idx>=0)lbl=esc(raw.slice(0,idx))+'<mark>'+esc(raw.slice(idx,idx+qLow.length))+'</mark>'+esc(raw.slice(idx+qLow.length));
+      }
+      return `<div class="ed-ac-item${i===acIdx?' on':''}" role="option" aria-selected="${i===acIdx}" data-aci="${i}"><span class="ed-ac-lbl">${lbl}</span><span class="ed-ac-desc">${esc(it.desc)}</span><span class="ed-ac-tag k-${it.kind}">${esc(it.tag)}</span></div>`;
+    }).join('');
+    acEl.hidden=false;
+    const c=caretCoordsFor(ta,shell,acCtx.start);
+    const w=acEl.offsetWidth||300,h=acEl.offsetHeight||180;
+    const left=Math.max(6,Math.min(c.x,c.sr.width-w-6));
+    let top=c.y+c.lh+4;
+    if(top+h>c.sr.height+20&&c.y-h-4>-20)top=c.y-h-4;
+    acEl.style.left=left+'px';acEl.style.top=top+'px';
+    const onEl=acEl.querySelector('.ed-ac-item.on');
+    if(onEl)onEl.scrollIntoView({block:'nearest'});
+  }
+  function moveAc(d){if(!acList.length)return;acIdx=(acIdx+d+acList.length)%acList.length;renderAc()}
+
+  function updateSigHelp(){
+    if(!sigEl)return;
+    if(ta.selectionStart!==ta.selectionEnd){closeSig();return}
+    const pos=ta.selectionStart,v=ta.value;
+    const call=findActiveCall(v,pos);
+    if(!call){closeSig();return}
+    const parsed=parseUserSymbols(v,pos,pos);
+    const info=SIG_HELP[call.fn]||parsed.userSigs[call.fn];
+    if(!info){closeSig();return}
+    const ps=info.params||[];
+    const active=ps.length?Math.min(call.argIdx,ps.length-1):-1;
+    const pHtml=ps.map((p,i)=>i===active?`<span class="p-on">${esc(p)}</span>`:esc(p)).join(', ');
+    sigEl.innerHTML=`<div class="ed-sig-hd">${esc(call.fn)}(${pHtml})</div><div class="ed-sig-ds">${esc(info.desc)}</div>`;
+    sigEl.hidden=false;
+    const c=caretCoordsFor(ta,shell,call.openPos);
+    const w=sigEl.offsetWidth||280,h=sigEl.offsetHeight||54;
+    const left=Math.max(6,Math.min(c.x,c.sr.width-w-6));
+    let top=c.y-h-6;
+    if(top<4)top=(acEl&&!acEl.hidden)?Math.max(4,c.y-h-2):c.y+c.lh+4;
+    sigEl.style.left=left+'px';sigEl.style.top=top+'px';
+  }
+
+  function notifyEdit(){
+    if(err)clearError();
+    if(traceLn!=null)clearTraceLine();
+    refresh();
+    if(onUserEdit)onUserEdit(ta.value);
+  }
+
+  function acceptAc(idx=acIdx){
+    if(!acList.length||!acCtx)return;
+    const it=acList[idx];if(!it)return;
+    const s=acCtx.start,e2=acCtx.end,v=ta.value;
+    let ins=it.insert,off=it.cursorOffset||0;
+    if(it.kind==='mt'&&v[e2]==='('){ins=it.name;off=0}
+    ta.setRangeText(ins,s,e2,'end');
+    if(off<0)ta.selectionStart=ta.selectionEnd=s+ins.length+off;
+    closeAc();notifyEdit();updateSigHelp();ta.focus();
+  }
+
+  function openAc(manual){
+    if(!acEl||ta.selectionStart!==ta.selectionEnd){closeAc();return}
+    const pos=ta.selectionStart,v=ta.value;
+    if(!manual&&inCommentOrPlainString(v,pos)){closeAc();return}
+    const before=v.slice(0,pos);
+    const dotM=before.match(/\.([A-Za-z_ğüşıöçĞÜŞİÖÇ][\wğüşıöçĞÜŞİÖÇ]*)?$/);
+    const idM=!dotM?before.match(/([A-Za-z_ğüşıöçĞÜŞİÖÇ][\wğüşıöçĞÜŞİÖÇ]*)$/):null;
+    if(dotM){
+      const pref=dotM[1]||'',start=pos-pref.length;
+      const parsed=parseUserSymbols(v,start,pos);
+      const attrItems=parsed.attrs.map(a=>({name:a,label:'.'+a,insert:a,kind:'vr',tag:'nitelik',desc:'Sınıf niteliği (self.'+a+')',cursorOffset:0}));
+      const pool=[...attrItems,...AC_METHODS],pLow=pref.toLowerCase();
+      const starts=pool.filter(x=>x.name.toLowerCase().startsWith(pLow));
+      const contains=pLow?pool.filter(x=>!x.name.toLowerCase().startsWith(pLow)&&x.name.toLowerCase().includes(pLow)):[];
+      acList=[...starts,...contains].slice(0,14);
+      if(!acList.length){closeAc();return}
+      acCtx={start,end:pos,prefix:pref,dot:true};acIdx=0;renderAc();return;
+    }
+    const pref=idM?idM[1]:'';
+    if(!manual&&pref.length<2){closeAc();return}
+    const start=pos-pref.length;
+    const parsed=parseUserSymbols(v,start,pos);
+    const pool=[...parsed.items,...AC_BI,...AC_KW],pLow=pref.toLowerCase();
+    let matches;
+    if(!pLow)matches=pool;
+    else{
+      const starts=[],contains=[];
+      for(const it of pool){
+        const l=it.label.toLowerCase();
+        if(l===pLow&&!manual)continue;
+        if(l.startsWith(pLow))starts.push(it);
+        else if(l.includes(pLow))contains.push(it);
+      }
+      matches=[...starts,...contains];
+    }
+    acList=matches.slice(0,14);
+    if(!acList.length){closeAc();return}
+    acCtx={start,end:pos,prefix:pref,dot:false};acIdx=0;renderAc();
+  }
+
+  function toggleComment(){
+    const v=ta.value,s=ta.selectionStart,en=ta.selectionEnd;
+    const ls=v.lastIndexOf('\n',Math.max(0,s-1))+1;
+    const effEn=(en>s&&v[en-1]==='\n')?en-1:en;
+    const leIdx=v.indexOf('\n',effEn),le=leIdx<0?v.length:leIdx;
+    const block=v.slice(ls,le),lines=block.split('\n');
+    const nonEmpty=lines.filter(l=>l.trim().length>0);
+    let newLines;
+    if(!nonEmpty.length)newLines=lines.map(l=>l+'# ');
+    else if(nonEmpty.every(l=>/^\s*#/.test(l)))newLines=lines.map(l=>l.replace(/^(\s*)# ?/,'$1'));
+    else{
+      const minInd=Math.min(...nonEmpty.map(l=>l.match(/^ */)[0].length));
+      newLines=lines.map(l=>l.trim().length?l.slice(0,minInd)+'# '+l.slice(minInd):l);
+    }
+    const rep=newLines.join('\n');
+    ta.setRangeText(rep,ls,le,'preserve');
+    if(s===en){const delta=rep.length-block.length;ta.selectionStart=ta.selectionEnd=Math.max(ls,s+delta)}
+    else{ta.selectionStart=ls;ta.selectionEnd=ls+rep.length}
+    closeAc();notifyEdit();updateSigHelp();
+  }
+
+  function insertRange(text,s,e2){ta.setRangeText(text,s,e2,'end');notifyEdit();updateSigHelp()}
+
+  if(acEl)acEl.addEventListener('mousedown',e=>{const item=e.target.closest('[data-aci]');if(item){e.preventDefault();acceptAc(+item.dataset.aci)}});
+  if(statusEls&&statusEls.errBtn)statusEls.errBtn.addEventListener('click',()=>{if(!err)return;scrollToLine(err.line,true);showErrTip(err.line)});
+
+  ta.addEventListener('input',()=>{notifyEdit();openAc(false);updateSigHelp()});
+  ta.addEventListener('scroll',()=>{syncScroll();if(acCtx)renderAc();updateSigHelp();if(errTipEl&&!errTipEl.hidden&&err)showErrTip(err.line)});
+  ta.addEventListener('focus',()=>{hasFocus=true;updateCursorVisuals()});
+  ta.addEventListener('click',()=>{hasFocus=true;closeAc();updateSigHelp();updateCursorVisuals();if(err){const r=ta.value.slice(0,ta.selectionStart).split('\n').length;showErrTip(r===err.line?err.line:-1)}});
+  ta.addEventListener('keyup',e=>{
+    if(['ArrowLeft','ArrowRight','Home','End','PageUp','PageDown'].includes(e.key)){closeAc();updateSigHelp();updateCursorVisuals()}
+    else if((e.key==='ArrowUp'||e.key==='ArrowDown')&&(!acEl||acEl.hidden)){updateSigHelp();updateCursorVisuals()}
+  });
+  ta.addEventListener('select',updateCursorVisuals);
+  ta.addEventListener('blur',()=>{hasFocus=false;updateCursorVisuals();setTimeout(closePopups,120)});
+  ta.addEventListener('mousemove',e=>{
+    if(!err)return;
+    const cs=getComputedStyle(ta),padT=parseFloat(cs.paddingTop)||12,lh=parseFloat(cs.lineHeight)||25.6;
+    const r=ta.getBoundingClientRect();
+    const ln=Math.floor((e.clientY-r.top-padT+ta.scrollTop)/lh)+1;
+    if(ln===err.line){ta.title=err.msg;showErrTip(ln)}else{if(ta.title)ta.removeAttribute('title');if(errTipEl)errTipEl.hidden=true}
+  });
+  ta.addEventListener('mouseleave',()=>{if(errTipEl)errTipEl.hidden=true});
+  gutEl.addEventListener('mouseover',e=>{if(err&&e.target.closest('[data-errln]'))showErrTip(err.line)});
+  gutEl.addEventListener('mouseout',()=>{if(errTipEl)errTipEl.hidden=true});
+
+  ta.addEventListener('keydown',e=>{
+    const s=ta.selectionStart,en=ta.selectionEnd,v=ta.value,mod=e.ctrlKey||e.metaKey;
+    if(mod&&e.key==='Enter'){e.preventDefault();closePopups();if(onRun)onRun();return}
+    if(e.ctrlKey&&(e.code==='Space'||e.key===' ')){e.preventDefault();openAc(true);return}
+    if(mod&&!e.altKey&&(e.key==='/'||e.code==='Slash'||e.code==='NumpadDivide')){e.preventDefault();toggleComment();return}
+    if(acEl&&!acEl.hidden&&acList.length){
+      if(e.key==='ArrowDown'){e.preventDefault();moveAc(1);return}
+      if(e.key==='ArrowUp'){e.preventDefault();moveAc(-1);return}
+      if((e.key==='Tab'||e.key==='Enter')&&!mod&&!e.altKey){e.preventDefault();acceptAc();return}
+      if(e.key==='Escape'){e.preventDefault();closeAc();return}
+    }
+    if(e.key==='Escape'&&sigEl&&!sigEl.hidden){e.preventDefault();closeSig();return}
+    if(e.key==='Tab'){
+      e.preventDefault();
+      if(s!==en&&v.slice(s,en).includes('\n')){
+        const ls=v.lastIndexOf('\n',Math.max(0,s-1))+1;
+        const effEn=v[en-1]==='\n'?en-1:en;
+        const leIdx=v.indexOf('\n',effEn),le=leIdx<0?v.length:leIdx;
+        const lines=v.slice(ls,le).split('\n');
+        const rep=(e.shiftKey?lines.map(l=>l.replace(/^ {1,4}/,'')):lines.map(l=>l.length?'    '+l:l)).join('\n');
+        ta.setRangeText(rep,ls,le,'preserve');ta.selectionStart=ls;ta.selectionEnd=ls+rep.length;notifyEdit();return;
+      }
+      const ls=v.lastIndexOf('\n',s-1)+1;
+      if(e.shiftKey){if(v.slice(ls,ls+4)==='    '){ta.setRangeText('',ls,ls+4,'preserve');ta.selectionStart=ta.selectionEnd=Math.max(ls,s-4);notifyEdit()}}
+      else insertRange('    ',s,en);
+      return;
+    }
+    if(e.key==='Enter'){
+      e.preventDefault();const ls=v.lastIndexOf('\n',s-1)+1;const line=v.slice(ls,s);
+      let ind=(line.match(/^ */)||[''])[0];
+      if(s===en&&'([{'.includes(v[s-1])&&')]}'.includes(v[s])){
+        const mid='\n'+ind+'    ',tail='\n'+ind;
+        ta.setRangeText(mid+tail,s,en,'end');ta.selectionStart=ta.selectionEnd=s+mid.length;
+        notifyEdit();updateSigHelp();return;
+      }
+      if(/:\s*(#.*)?$/.test(line))ind+='    ';
+      insertRange('\n'+ind,s,en);return;
+    }
+    if(!mod&&!e.altKey){
+      if(s!==en&&ED_PAIRS[e.key]){
+        e.preventDefault();const w=e.key+v.slice(s,en)+ED_PAIRS[e.key];
+        ta.setRangeText(w,s,en,'preserve');ta.selectionStart=s+1;ta.selectionEnd=en+1;
+        notifyEdit();updateSigHelp();return;
+      }
+      if(s===en&&ED_CLOSERS.has(e.key)&&v[s]===e.key){
+        e.preventDefault();ta.selectionStart=ta.selectionEnd=s+1;closeAc();updateSigHelp();updateCursorVisuals();return;
+      }
+      if(s===en&&(e.key==='"'||e.key==="'")){
+        const q=e.key;
+        if(v[s]===q&&v[s-1]!=='\\'&&!(v[s-1]===q&&v[s-2]===q)){
+          e.preventDefault();ta.selectionStart=ta.selectionEnd=s+1;closeAc();updateSigHelp();updateCursorVisuals();return;
+        }
+        const p1=v[s-1]||'',p2=v[s-2]||'';
+        const isPref=/^[rRbBuUfF]$/.test(p1)&&!/[\wğüşıöçĞÜŞİÖÇ]/.test(p2);
+        if(p1!=='\\'&&p1!==q&&(!/[\wğüşıöçĞÜŞİÖÇ"']/.test(p1)||isPref)&&(!v[s]||/[\s)\]}:,;]/.test(v[s]))){
+          e.preventDefault();ta.setRangeText(q+q,s,s,'end');ta.selectionStart=ta.selectionEnd=s+1;
+          closeAc();notifyEdit();updateSigHelp();return;
+        }
+      }
+      if(s===en&&(e.key==='('||e.key==='['||e.key==='{')){
+        if(!v[s]||/[\s)\]}"',:;]/.test(v[s])){
+          e.preventDefault();ta.setRangeText(e.key+ED_PAIRS[e.key],s,s,'end');ta.selectionStart=ta.selectionEnd=s+1;
+          closeAc();notifyEdit();updateSigHelp();return;
+        }
+      }
+      if(e.key==='Backspace'&&s===en&&s>0){
+        const p=v[s-1],n=v[s];
+        if((p==='('&&n===')')||(p==='['&&n===']')||(p==='{'&&n==='}')||((p==='"'||p==="'")&&n===p&&v[s-2]!==p&&v[s+1]!==p)){
+          e.preventDefault();ta.setRangeText('',s-1,s+1,'end');
+          notifyEdit();openAc(false);updateSigHelp();return;
+        }
+      }
+    }
+  });
+
+  function setValue(code){
+    ta.value=code;err=null;traceLn=null;
+    closePopups();refresh();
+  }
+
+  return{refresh,syncScroll,setValue,setError,clearError,setTraceLine,clearTraceLine,scrollToLine,updateStatus,closePopups};
+}
+
+/* --- Ana Kod Editörü (#ed) ve Çoklu Sekme Çalışma Alanı --- */
+const ed=$('#ed'),edHl=$('#edHl'),gut=$('#gut'),edBg=$('#edBg'),edShell=$('#edShell');
+let edSrc=null,edTabs=[],curTabId=null,tabSeq=1,renamingTabId=null;
+
+function getActiveTab(){return edTabs.find(t=>t.id===curTabId)||edTabs[0]||null}
+function getActiveTabName(){const t=getActiveTab();return t?t.name:'main.py'}
+function saveTabsStore(){
+  const t=getActiveTab();
+  if(t){t.code=ed.value;t.src=edSrc}
+  store.set('pyblok-code',ed.value);
+  store.set('pyblok-tabs',{activeId:curTabId,seq:tabSeq,tabs:edTabs.map(({id,name,code,src})=>({id,name,code,src:src||null}))});
+}
+function sanitizePyName(raw,excludeId){
+  let nm=String(raw||'').trim().replace(/[\\/:*?"<>|]+/g,'_').replace(/\s+/g,'_');
+  if(!nm)nm='calisma.py';
+  if(!/\.py$/i.test(nm))nm+='.py';
+  const stem=nm.replace(/\.py$/i,'');
+  let cand=nm,k=2;
+  while(edTabs.some(t=>t.id!==excludeId&&t.name.toLowerCase()===cand.toLowerCase())){cand=`${stem}_${k++}.py`}
+  return cand;
+}
+
+const edIDE=createCodeIDE({
+  shell:edShell,ta:ed,hlEl:edHl,gutEl:gut,bgEl:edBg,
+  acEl:$('#edAc'),sigEl:$('#edSig'),errTipEl:$('#edErrTip'),
+  statusEls:{posEl:$('#edStPos'),lnEl:$('#edStLines'),thEl:$('#edStTheme'),fileEl:$('#edStFile'),errBtn:$('#edStErr')},
+  onRun:()=>$('#runK').click(),
+  onRefresh:()=>{saveTabsStore()},
+  onUserEdit:()=>{if(traceState.open)clearTraceHighlight()}
+});
+
+function refreshEditor(){edIDE.refresh()}
+function syncScroll(){edIDE.syncScroll()}
+function setEdError(line,msg){edIDE.setError(line,msg)}
+function clearEdError(){edIDE.clearError()}
+function updateEdStatus(){edIDE.updateStatus()}
+function setEditor(code){
+  edSrc=null;
+  closeTrace();
+  edIDE.setValue(code);
+  const t=getActiveTab();if(t){t.code=code;t.src=null}
+  saveTabsStore();
+  $('#explain').innerHTML='';$('#aiK').className='ai';$('#outK').innerHTML='';
+}
+function loadExample(k){
+  const e=EX[k];setEditor(exCode(k));
+  edSrc={key:k,code:ed.value};
+  const t=getActiveTab();if(t)t.src=edSrc;
+  saveTabsStore();
+}
+
+function renderTabs(){
+  const bar=$('#edTabs');if(!bar)return;
+  bar.innerHTML=edTabs.map(t=>{
+    const on=t.id===curTabId;
+    const inner=renamingTabId===t.id
+      ?`<input type="text" class="ed-tab-inp" data-ren="${t.id}" value="${esc(t.name)}" aria-label="Sekme adı">`
+      :`<span class="ed-tab-nm">🐍 ${esc(t.name)}</span><button type="button" class="ed-tab-x" data-close="${t.id}" title="Sekmeyi kapat" aria-label="${esc(t.name)} sekmesini kapat">×</button>`;
+    return `<div class="ed-tab${on?' on':''}" role="tab" aria-selected="${on}" data-tid="${t.id}" title="Geçmek için tıkla · Yeniden adlandırmak için çift tıkla">${inner}</div>`;
+  }).join('')+`<button type="button" class="ed-tab-add" id="addTabBtn" title="Yeni sekme aç" aria-label="Yeni sekme aç">+</button>`;
+  if(renamingTabId){
+    const inp=bar.querySelector(`input[data-ren="${renamingTabId}"]`);
+    if(inp){inp.focus();const dot=inp.value.lastIndexOf('.');inp.setSelectionRange(0,dot>0?dot:inp.value.length)}
+  }
+  updateEdStatus();
+}
+function initTabs(fallbackCode){
+  const saved=store.get('pyblok-tabs',null);
+  if(saved&&Array.isArray(saved.tabs)&&saved.tabs.length){
+    edTabs=saved.tabs.map((t,idx)=>({id:t.id||'t'+(idx+1),name:t.name||'main.py',code:typeof t.code==='string'?t.code:'',src:t.src||null}));
+    tabSeq=Math.max(saved.seq||edTabs.length+1,edTabs.length+1);
+    curTabId=edTabs.some(t=>t.id===saved.activeId)?saved.activeId:edTabs[0].id;
+  }else{
+    edTabs=[{id:'t1',name:'main.py',code:fallbackCode,src:null}];
+    curTabId='t1';tabSeq=2;
+  }
+  const act=getActiveTab();
+  edSrc=act.src||null;
+  edIDE.setValue(act.code);
+  renderTabs();saveTabsStore();
+}
+function switchTab(id){
+  if(id===curTabId&&!renamingTabId)return;
+  const cur=getActiveTab();if(cur){cur.code=ed.value;cur.src=edSrc;cur.caret=ed.selectionStart}
+  const nxt=edTabs.find(t=>t.id===id);if(!nxt)return;
+  curTabId=nxt.id;edSrc=nxt.src||null;renamingTabId=null;
+  closeTrace();
+  edIDE.setValue(nxt.code);
+  if(nxt.caret!=null)ed.selectionStart=ed.selectionEnd=Math.min(nxt.caret,ed.value.length);
+  $('#explain').innerHTML='';$('#aiK').className='ai';$('#outK').innerHTML='';
+  renderTabs();saveTabsStore();
+}
+function addNewTab(name,code=''){
+  const cur=getActiveTab();if(cur){cur.code=ed.value;cur.src=edSrc;cur.caret=ed.selectionStart}
+  const nIdx=tabSeq++;
+  const nm=sanitizePyName(name||`calisma_${edTabs.length+1}.py`,null);
+  const id='t'+nIdx+'_'+Date.now().toString(36);
+  edTabs.push({id,name:nm,code,src:null});
+  curTabId=id;edSrc=null;renamingTabId=null;
+  closeTrace();
+  edIDE.setValue(code);
+  $('#explain').innerHTML='';$('#aiK').className='ai';$('#outK').innerHTML='';
+  renderTabs();saveTabsStore();ed.focus();
+}
+function closeTab(id){
+  const idx=edTabs.findIndex(t=>t.id===id);if(idx<0)return;
+  const t=edTabs[idx];
+  const liveCode=(t.id===curTabId)?ed.value:t.code;
+  if(liveCode.trim().length>0&&!confirm(`“${t.name}” sekmesinde yazılı kod var. Kapatmak istediğine emin misin?`))return;
+  if(edTabs.length===1){
+    t.name='main.py';t.code='';t.src=null;edSrc=null;renamingTabId=null;
+    closeTrace();edIDE.setValue('');renderTabs();saveTabsStore();return;
+  }
+  edTabs.splice(idx,1);
+  if(curTabId===id){
+    const nxt=edTabs[Math.max(0,idx-1)];
+    curTabId=nxt.id;edSrc=nxt.src||null;
+    closeTrace();edIDE.setValue(nxt.code);
+  }
+  renamingTabId=null;renderTabs();saveTabsStore();
+}
+function commitRenameTab(id,val){
+  const t=edTabs.find(x=>x.id===id);
+  renamingTabId=null;
+  if(t&&val!=null)t.name=sanitizePyName(val,id);
+  renderTabs();saveTabsStore();
+}
+if($('#edTabs')){
+  $('#edTabs').addEventListener('click',e=>{
+    if(e.target.closest('#addTabBtn')){addNewTab();return}
+    const cl=e.target.closest('[data-close]');if(cl){e.stopPropagation();closeTab(cl.dataset.close);return}
+    if(e.target.closest('input[data-ren]'))return;
+    const tb=e.target.closest('[data-tid]');if(tb)switchTab(tb.dataset.tid);
+  });
+  $('#edTabs').addEventListener('dblclick',e=>{
+    const tb=e.target.closest('[data-tid]');if(!tb||e.target.closest('[data-close]'))return;
+    renamingTabId=tb.dataset.tid;renderTabs();
+  });
+  $('#edTabs').addEventListener('keydown',e=>{
+    const inp=e.target.closest('input[data-ren]');if(!inp)return;
+    if(e.key==='Enter'){e.preventDefault();commitRenameTab(inp.dataset.ren,inp.value)}
+    else if(e.key==='Escape'){e.preventDefault();renamingTabId=null;renderTabs()}
+  });
+  $('#edTabs').addEventListener('focusout',e=>{
+    const inp=e.target.closest('input[data-ren]');
+    if(inp&&renamingTabId===inp.dataset.ren)commitRenameTab(inp.dataset.ren,inp.value);
+  });
+}
+
+/* --- .py Dosyası Aç & İndir --- */
+if($('#openPyBtn')&&$('#pyFileIn')){
+  $('#openPyBtn').onclick=()=>$('#pyFileIn').click();
+  $('#pyFileIn').addEventListener('change',async e=>{
+    const file=e.target.files&&e.target.files[0];
+    if(!file)return;
+    try{
+      const txt=(await file.text()).replace(/\r\n?/g,'\n');
+      const cur=getActiveTab();
+      if(cur&&!ed.value.trim()){
+        cur.name=sanitizePyName(file.name,cur.id);
+        setEditor(txt);renderTabs();saveTabsStore();
+      }else{
+        addNewTab(file.name,txt);
+      }
+    }catch(err){}
+    e.target.value='';
+  });
+}
+if($('#dlPyBtn'))$('#dlPyBtn').onclick=()=>{
+  const btn=$('#dlPyBtn'),o=btn.textContent;
+  const filename=sanitizePyName(getActiveTabName(),'__dl__');
+  try{
+    const blob=new Blob([ed.value],{type:'text/x-python;charset=utf-8'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');a.href=url;a.download=filename;a.style.display='none';
+    document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1500);
+    btn.textContent='✔ İndirildi';
+  }catch(e){btn.textContent='✖ İndirilemedi'}
+  setTimeout(()=>btn.textContent=o,1500);
+};
+
+/* --- Değişken İzleyici / Adım Adım Çalıştırma (🔎 Değişkenleri İzle) --- */
+const TRACE_MAX_STEPS=500;
+let traceState={open:false,steps:[],idx:0,code:'',capped:false,errMsg:null};
+let skTraceCaps=null;
+
+function probeSkulptTraceCaps(){
+  if(skTraceCaps)return skTraceCaps;
+  if(!engineReady())return{settrace:false,funcLocals:false};
+  let settrace=false;
+  try{
+    let hit=false;
+    Sk.builtins.__pb_probe=new Sk.builtin.func(()=>{hit=true;return Sk.builtin.none.none$});
+    Sk.configure({output:()=>{},__future__:Sk.python3});
+    Sk.importMainWithBody('<probe>',false,'import sys\ndef _t(f,e,a):\n    __pb_probe()\n    return _t\nsys.settrace(_t)\n_x=1\nsys.settrace(None)\n',false);
+    settrace=hit;
+  }catch(e){settrace=false}
+  finally{try{delete Sk.builtins.__pb_probe}catch(_){}}
+  skTraceCaps={settrace,funcLocals:false};
+  return skTraceCaps;
+}
+
+function collectFuncLocals(lines,defIdx,defCol){
+  const names=new Set();
+  const ID=/^[A-Za-z_ğüşıöçĞÜŞİÖÇ][\wğüşıöçĞÜŞİÖÇ]*$/;
+  const addN=n=>{if(n&&ID.test(n)&&!KW.has(n)&&!n.startsWith('__pb_'))names.add(n)};
+  const hdr=(lines[defIdx]||'').trim();
+  const pm=hdr.match(/\(([^)]*)\)/);
+  if(pm&&pm[1]){
+    pm[1].split(',').forEach(p=>{
+      const pn=p.trim().replace(/^\*+/,'').split(/[:=]/)[0].trim();
+      addN(pn);
+    });
+  }
+  for(let k=defIdx+1;k<lines.length;k++){
+    const raw=lines[k],tr=raw.trim();
+    if(!tr||tr.startsWith('#'))continue;
+    const col=raw.match(/^[ \t]*/)[0].replace(/\t/g,'    ').length;
+    if(col<=defCol)break;
+    const clean=maskCodeStrings(tr);
+    let m;
+    if((m=clean.match(/^for\s+([^:\n]+?)\s+in\b/))){
+      m[1].split(',').forEach(v=>addN(v.replace(/[()[\]]/g,'').trim()));
+    }else if((m=clean.match(/^(?:with|except)\b[^\n:]*?\bas\s+([A-Za-z_ğüşıöçĞÜŞİÖÇ][\wğüşıöçĞÜŞİÖÇ]*)/))){
+      addN(m[1]);
+    }else if((m=clean.match(/^([A-Za-z_ğüşıöçĞÜŞİÖÇ][\wğüşıöçĞÜŞİÖÇ]*(?:\s*,\s*[A-Za-z_ğüşıöçĞÜŞİÖÇ][\wğüşıöçĞÜŞİÖÇ]*)*)\s*(?::[^=\n]+)?=(?!=)/))){
+      m[1].split(',').forEach(v=>addN(v.trim()));
+    }else if((m=clean.match(/^([A-Za-z_ğüşıöçĞÜŞİÖÇ][\wğüşıöçĞÜŞİÖÇ]*)\s*(?:\+|-|\*|\/|\/\/|%|\*\*)=/))){
+      addN(m[1]);
+    }
+  }
+  return[...names];
+}
+
+function validateTraceSyntax(rawCode){
+  const lines=String(rawCode||'').replace(/\r\n?/g,'\n').split('\n');
+  let inTriple=null,parenDepth=0,prevCont=false,pendingBlock=null;
+  for(let i=0;i<lines.length;i++){
+    const ln=i+1,raw=lines[i];
+    const lead=raw.match(/^[ \t]*/)[0];
+    const colInd=lead.replace(/\t/g,'    ').length;
+    let codeOnly='',q=inTriple,j=0;
+    while(j<raw.length){
+      const c=raw[j];
+      if(q){if(c==='\\'){j+=2;continue}if(raw.startsWith(q,j)){j+=q.length;q=null;continue}j++;continue}
+      if(c==='#')break;
+      if(raw.startsWith('"""',j)||raw.startsWith("'''",j)){
+        const tq=raw.slice(j,j+3);j+=3;let closed=false;
+        while(j<raw.length){if(raw[j]==='\\'){j+=2;continue}if(raw.startsWith(tq,j)){j+=3;closed=true;break}j++}
+        if(!closed)q=tq;codeOnly+='""';continue;
+      }
+      if(c==='"'||c==="'"){
+        const sq=c;j++;while(j<raw.length){if(raw[j]==='\\'){j+=2;continue}if(raw[j]===sq){j++;break}j++}
+        codeOnly+='""';continue;
+      }
+      if('([{'.includes(c))parenDepth++;
+      else if(')]}'.includes(c))parenDepth=Math.max(0,parenDepth-1);
+      codeOnly+=c;j++;
+    }
+    const tr=codeOnly.trim();
+    if(tr&&inTriple===null&&!prevCont){
+      if(pendingBlock){
+        if(colInd<=pendingBlock.col)return{line:pendingBlock.ln,msg:`Satır ${pendingBlock.ln} (“${pendingBlock.kw}”) sonunda “:” var ancak altında girintili bir kod bloğu yok.`};
+        pendingBlock=null;
+      }
+      if(parenDepth===0&&/^(?:if|elif|else|for|while|def|async\s+def|class|try|except|finally|with|match|case)\b[\s\S]*:\s*$/.test(tr)){
+        pendingBlock={ln,col:colInd,kw:tr.split(/[\s:(]/)[0]};
+      }
+    }
+    inTriple=q;
+    prevCont=(!inTriple&&/\\\s*$/.test(codeOnly));
+  }
+  if(pendingBlock)return{line:pendingBlock.ln,msg:`Satır ${pendingBlock.ln} (“${pendingBlock.kw}”) sonunda “:” var ancak altında girintili bir kod bloğu yok.`};
+  if(inTriple!==null)return{line:lines.length,msg:'Kapanmamış çok satırlı metin (""" veya \'\'\') var.'};
+  if(parenDepth>0)return{line:lines.length,msg:'Kapanmamış parantez, köşeli parantez veya süslü parantez var.'};
+  return null;
+}
+
+function instrumentPythonForTrace(rawCode){
+  const fixed=fstrFix(rawCode);
+  const lines=fixed.split('\n');
+  const out=[
+    "def __pb_snap(_l, _d, _end=0, _loc=None, _s=str, _t=type, _r=repr):",
+    "    _merged = dict(_d)",
+    "    if _loc:",
+    "        _merged.update(_loc)",
+    "    __pb_rec(_l, _end, [(_s(_k), _t(_v).__name__, _r(_v)[:180]) for _k, _v in _merged.items() if not _s(_k).startswith('__') and _k != '_pb_d' and _t(_v).__name__ not in ('function', 'module', 'type', 'builtin_function_or_method')])"
+  ];
+  const physToOrig=[1,1,1,1,1];
+  let inTriple=null,parenDepth=0,prevCont=false,afterDeco=false,lastExecOrig=1;
+  const defStack=[];
+
+  for(let i=0;i<lines.length;i++){
+    const origLn=i+1,raw=lines[i];
+    const atStmt=(inTriple===null&&parenDepth===0&&!prevCont);
+    const lead=raw.match(/^[ \t]*/)[0];
+    const colInd=lead.replace(/\t/g,'    ').length;
+
+    let codeOnly='',q=inTriple,j=0;
+    while(j<raw.length){
+      const c=raw[j];
+      if(q){
+        if(c==='\\'){j+=2;continue}
+        if(raw.startsWith(q,j)){j+=q.length;q=null;continue}
+        j++;continue;
+      }
+      if(c==='#')break;
+      if(raw.startsWith('"""',j)||raw.startsWith("'''",j)){
+        const tq=raw.slice(j,j+3);j+=3;
+        let closed=false;
+        while(j<raw.length){if(raw[j]==='\\'){j+=2;continue}if(raw.startsWith(tq,j)){j+=3;closed=true;break}j++}
+        if(!closed)q=tq;
+        codeOnly+='""';continue;
+      }
+      if(c==='"'||c==="'"){
+        const sq=c;j++;
+        while(j<raw.length){if(raw[j]==='\\'){j+=2;continue}if(raw[j]===sq){j++;break}j++}
+        codeOnly+='""';continue;
+      }
+      if('([{'.includes(c))parenDepth++;
+      else if(')]}'.includes(c))parenDepth=Math.max(0,parenDepth-1);
+      codeOnly+=c;j++;
+    }
+    const trimmed=codeOnly.trim();
+
+    if(atStmt&&trimmed){
+      while(defStack.length&&colInd<=defStack[defStack.length-1].col)defStack.pop();
+      const isDeco=trimmed.startsWith('@');
+      const isClause=/^(elif\b|else\s*:|except\b|finally\s*:|case\b)/.test(trimmed);
+      const isDecl=/^(global\b|nonlocal\b|from\s+__future__\b)/.test(trimmed);
+      const isDoc=/^(?:[rRbBuUfF]{0,2})(?:"""|''')/.test(raw.trim());
+      const isDefOrCls=/^(?:async\s+)?def\b|^class\b/.test(trimmed);
+      if(!isDeco&&!isClause&&!isDecl&&!isDoc&&!(afterDeco&&isDefOrCls)){
+        const curFn=defStack.length?defStack[defStack.length-1]:null;
+        if(curFn&&curFn.vars.length){
+          out.push(`${lead}_pb_d = {}`);physToOrig.push(origLn);
+          for(const vn of curFn.vars){
+            out.push(`${lead}try:`);
+            out.push(`${lead}    _pb_d['${vn}'] = ${vn}`);
+            out.push(`${lead}except:`);
+            out.push(`${lead}    pass`);
+            physToOrig.push(origLn,origLn,origLn,origLn);
+          }
+          out.push(`${lead}__pb_snap(${origLn}, globals(), 0, _pb_d)`);
+          physToOrig.push(origLn);
+        }else{
+          out.push(`${lead}__pb_snap(${origLn}, globals(), 0)`);
+          physToOrig.push(origLn);
+        }
+        lastExecOrig=origLn;
+      }
+      if(/^(?:async\s+)?def\b/.test(trimmed)){
+        defStack.push({col:colInd,vars:collectFuncLocals(lines,i,colInd)});
+      }
+      afterDeco=isDeco;
+    }
+
+    out.push(raw);
+    physToOrig.push(origLn);
+    inTriple=q;
+    prevCont=(!inTriple&&/\\\s*$/.test(codeOnly));
+  }
+
+  if(inTriple===null&&parenDepth===0&&!prevCont&&!afterDeco){
+    out.push(`__pb_snap(${lastExecOrig}, globals(), 1)`);
+    physToOrig.push(lastExecOrig);
+  }
+  return{code:out.join('\n'),physToOrig};
+}
+
+function clearTraceHighlight(){edIDE.clearTraceLine()}
+function closeTrace(){
+  traceState.open=false;
+  const box=$('#traceBox'),btn=$('#traceK');
+  if(box){box.hidden=true;box.innerHTML=''}
+  if(btn)btn.classList.remove('trace-on');
+  clearTraceHighlight();
+}
+
+function showTraceMessage(html,pillHtml=''){
+  const box=$('#traceBox'),btn=$('#traceK');
+  if(!box)return;
+  traceState={open:true,steps:[],idx:0,code:ed.value,capped:false,errMsg:null};
+  if(btn)btn.classList.add('trace-on');
+  box.hidden=false;
+  box.innerHTML=`<div class="trace-hd"><div class="trace-ttl"><span>🔎 Adım İzleyici</span>${pillHtml}</div><div class="trace-nav"><button type="button" class="btn sm" id="trClose">✕ Kapat</button></div></div><div class="trace-body"><p class="trace-msg">${html}</p></div>`;
+  const cl=$('#trClose');if(cl)cl.onclick=closeTrace;
+}
+
+function renderTraceStep(){
+  const box=$('#traceBox');if(!box||!traceState.open||!traceState.steps.length)return;
+  const steps=traceState.steps,idx=Math.max(0,Math.min(steps.length-1,traceState.idx));
+  traceState.idx=idx;
+  const st=steps[idx],prev=idx>0?steps[idx-1]:null;
+  const prevMap=new Map((prev?prev.vars:[]).map(v=>[v.name,v.type+'|'+v.val]));
+  const srcLines=traceState.code.split('\n');
+  const lineCode=(srcLines[st.line-1]||'').trim();
+
+  if(st.isEnd)edIDE.clearTraceLine();
+  else edIDE.setTraceLine(st.line);
+
+  const out=$('#outK');
+  if(out){
+    out.innerHTML='';
+    if(st.out)appendOut(out,st.out);
+    if(idx===steps.length-1){
+      if(traceState.errMsg)appendOut(out,'\n✖ '+traceState.errMsg+'\n','err');
+      else if(traceState.capped)appendOut(out,`\n⚠️ Adım sınırı (${TRACE_MAX_STEPS}) aşıldı.\n`,'hint');
+      else appendOut(out,'\n✔ İzleme tamamlandı.\n','ok');
+    }
+  }
+
+  let statusPill='';
+  if(traceState.errMsg)statusPill=`<span class="trace-pill bad">✖ Hata oluştu</span>`;
+  else if(traceState.capped)statusPill=`<span class="trace-pill warn">⚠️ İlk ${TRACE_MAX_STEPS} adım</span>`;
+  else statusPill=`<span class="trace-pill">${st.isEnd?'✔ Son Durum':'Satır '+st.line}</span>`;
+
+  const rows=st.vars.map(v=>{
+    const chg=!prevMap.has(v.name)||prevMap.get(v.name)!==(v.type+'|'+v.val);
+    return `<tr class="${chg?'is-chg':''}"><td class="v-nm">${esc(v.name)}${chg?'<span class="trace-chg-dot" title="Bu adımda güncellendi">↻</span>':''}</td><td class="v-tp"><span>${esc(v.type)}</span></td><td class="v-vl">${esc(v.val)}</td></tr>`;
+  }).join('');
+
+  box.innerHTML=`<div class="trace-hd">
+    <div class="trace-ttl"><span>🔎 Adım İzleyici</span><span class="trace-pill">Adım ${idx+1} / ${steps.length}</span>${statusPill}</div>
+    <div class="trace-nav">
+      <button type="button" class="btn sm" id="trFirst" title="İlk adım" ${idx===0?'disabled':''}>⏮</button>
+      <button type="button" class="btn sm" id="trPrev" title="Önceki adım" ${idx===0?'disabled':''}>◀ Önceki</button>
+      <input type="range" class="trace-rng" id="trRange" min="0" max="${steps.length-1}" value="${idx}" aria-label="Adım seçici">
+      <button type="button" class="btn sm" id="trNext" title="Sonraki adım" ${idx===steps.length-1?'disabled':''}>▶ Sonraki</button>
+      <button type="button" class="btn sm" id="trLast" title="Son adım" ${idx===steps.length-1?'disabled':''}>⏭</button>
+      <button type="button" class="btn sm" id="trClose" title="İzleyiciyi kapat">✕</button>
+    </div>
+  </div>
+  <div class="trace-body">
+    <div class="trace-cur">${st.isEnd?'<span>✔ Program tamamlandı — değişkenlerin son değerleri:</span>':`<span>Çalışacak satır (<b>Satır ${st.line}</b>):</span><code>${hl(lineCode||'# (boş)')}</code>`}</div>
+    ${st.vars.length?`<div class="trace-tbl-w"><table class="trace-tbl"><thead><tr><th>Değişken</th><th>Tip</th><th>Değer</th></tr></thead><tbody>${rows}</tbody></table></div>`:'<p class="trace-msg">Bu adımda henüz tanımlı değişken yok. İlerlemek için <b>▶ Sonraki</b> düğmesine bas.</p>'}
+    ${traceState.capped?`<p class="trace-msg" style="color:var(--bad)">⚠️ Program ${TRACE_MAX_STEPS} adım sınırını aştığı için durduruldu (sonsuz veya çok uzun döngü olabilir). İlk ${TRACE_MAX_STEPS} adımı inceleyebilirsin.</p>`:''}
+    ${traceState.errMsg?`<p class="trace-msg" style="color:var(--bad)">✖ ${esc(traceState.errMsg)}</p>`:''}
+  </div>`;
+
+  $('#trFirst').onclick=()=>{traceState.idx=0;renderTraceStep()};
+  $('#trPrev').onclick=()=>{traceState.idx=Math.max(0,idx-1);renderTraceStep()};
+  $('#trNext').onclick=()=>{traceState.idx=Math.min(steps.length-1,idx+1);renderTraceStep()};
+  $('#trLast').onclick=()=>{traceState.idx=steps.length-1;renderTraceStep()};
+  $('#trRange').oninput=e=>{traceState.idx=+e.target.value;renderTraceStep()};
+  $('#trClose').onclick=closeTrace;
+}
+
+function runTrace(){
+  if(running)return;
+  const code=ed.value;
+  if(traceState.open&&traceState.code===code){closeTrace();return}
+  clearEdError();
+  if(!code.trim()){showTraceMessage('İzlemek için önce editöre bir Python kodu yazın.');return}
+  const k=editorKnown(),libs=libsIn(code);
+  if(libs.length||k.local){
+    const reason=libs.length?`🔒 Bu kod harici kütüphane (<b>${esc(libs.map(l=>LIBS[l]).join(', '))}</b>) kullanıyor. Değişken İzleyici yalnızca tarayıcıda çalışan standart Python kodlarını adım adım izleyebilir.`:`🔒 ${esc(k.local)}`;
+    showTraceMessage(reason,'<span class="trace-pill warn">Harici Kütüphane</span>');
+    return;
+  }
+  if(!engineReady()){showTraceMessage('✖ Python motoru yüklenemedi. İnternet bağlantını kontrol edip sayfayı yenile.','<span class="trace-pill bad">Motor Yok</span>');return}
+  const synErr=validateTraceSyntax(code);
+  if(synErr){
+    setEdError(synErr.line,synErr.msg);
+    showTraceMessage(`✖ <b>Eksik veya hatalı sözdizimi:</b> ${esc(synErr.msg)}`,'<span class="trace-pill bad">Sözdizimi</span>');
+    return;
+  }
+
+  probeSkulptTraceCaps();
+  const inst=instrumentPythonForTrace(code);
+  const steps=[];
+  let outBuf='',capped=false,errMsg=null;
+  const out=$('#outK'),stage=$('#stageK');
+  out.innerHTML='';
+  try{if(Sk.TurtleGraphics&&Sk.TurtleGraphics.reset)Sk.TurtleGraphics.reset()}catch(e){}
+  try{Sk.sysmodules.mp$del_subscript(new Sk.builtin.str('turtle'))}catch(e){}
+  stage.innerHTML='';
+
+  running=true;stopReq=false;setRunUI(true);
+  const hasInput=/\binput\s*\(/.test(maskCodeStrings(code));
+  Sk.builtins.__pb_rec=new Sk.builtin.func((lnPy,endPy,listPy)=>{
+    if(stopReq)throw new Sk.builtin.RuntimeError('__PB_STOP__');
+    const isEnd=!!(Sk.ffi?Sk.ffi.remapToJs(endPy):endPy.v);
+    if(!isEnd&&steps.length>=TRACE_MAX_STEPS){
+      capped=true;
+      throw new Sk.builtin.RuntimeError('__PB_LIMIT__');
+    }
+    const ln=Number(Sk.ffi?Sk.ffi.remapToJs(lnPy):lnPy.v)||1;
+    let rawVars=[];
+    try{rawVars=Sk.ffi.remapToJs(listPy)||[]}catch(_){}
+    const vars=rawVars.filter(r=>Array.isArray(r)&&r[0]&&!String(r[0]).startsWith('__pb_')).map(([name,type,val])=>({name:String(name),type:String(type),val:String(val)}));
+    steps.push({line:ln,isEnd,vars,out:outBuf});
+    return Sk.builtin.none.none$;
+  });
+
+  Sk.configure({
+    output:t=>{outBuf+=t;appendOut(out,t)},
+    read:x=>{if(Sk.builtinFiles===undefined||Sk.builtinFiles.files[x]===undefined)throw"Dosya bulunamadı: '"+x+"'";return Sk.builtinFiles.files[x]},
+    inputfun:p=>askInput(out,p).then(v=>{outBuf+=(p||'')+v+'\n';return v}),
+    inputfunTakesPrompt:true,
+    __future__:Sk.python3,yieldLimit:100,execLimit:hasInput?null:5000
+  });
+  Sk.TurtleGraphics=Sk.TurtleGraphics||{};
+  Sk.TurtleGraphics.target='stageK';
+  Sk.TurtleGraphics.width=Math.max(280,Math.min(480,stage.clientWidth-4||400));
+  Sk.TurtleGraphics.height=320;
+
+  Sk.misceval.asyncToPromise(()=>Sk.importMainWithBody('<stdin>',false,inst.code,true),{'*':()=>{if(stopReq)throw'Program kullanıcı tarafından durduruldu.'}})
+    .catch(e=>{
+      const raw=typeof e==='string'?e:(e&&e.toString?e.toString():String(e));
+      if(raw.includes('__PB_LIMIT__')){capped=true;return}
+      if(raw.includes('__PB_STOP__')){errMsg='Program kullanıcı tarafından durduruldu.';return}
+      const lm=raw.match(/on line (\d+)/i);
+      const tb=(e&&Array.isArray(e.traceback)&&e.traceback.length)?e.traceback[e.traceback.length-1].lineno:null;
+      const pLn=lm?+lm[1]:(tb?+tb:null);
+      const uLn=pLn?(inst.physToOrig[pLn-1]||1):null;
+      let clean=raw.replace(/on line \d+/i,uLn?`(satır ${uLn})`:'');
+      if(/TimeLimitError|time limit/i.test(clean))clean='Zaman aşımı: program 5 saniyede tamamlanmadı (sonsuz döngü olabilir).';
+      const em=raw.match(/^(\w+Error)/);
+      const hint=(em&&HINTS[em[1]])?HINTS[em[1]]:'';
+      errMsg=clean+(hint?' — '+hint:'');
+      if(uLn)setEdError(uLn,errMsg);
+    })
+    .finally(()=>{
+      try{delete Sk.builtins.__pb_rec}catch(_){}
+      running=false;pendingInput=null;setRunUI(false);
+      if(!steps.length){
+        showTraceMessage(errMsg?`✖ ${esc(errMsg)}`:'Bu kodda izlenecek çalıştırılabilir satır bulunamadı.',errMsg?'<span class="trace-pill bad">Hata</span>':'');
+        return;
+      }
+      traceState={open:true,steps,idx:0,code,capped,errMsg};
+      const btn=$('#traceK');if(btn)btn.classList.add('trace-on');
+      $('#traceBox').hidden=false;
+      renderTraceStep();
+    });
+}
+if($('#traceK'))$('#traceK').onclick=runTrace;
+document.addEventListener('keydown',e=>{
+  if(!traceState.open||!traceState.steps.length)return;
+  const vk=$('#v-kod');if(!vk||vk.hidden)return;
+  if(e.target.closest('textarea,select,input:not([type="range"]),[contenteditable="true"]'))return;
+  if(e.key==='ArrowLeft'){e.preventDefault();traceState.idx=Math.max(0,traceState.idx-1);renderTraceStep()}
+  else if(e.key==='ArrowRight'){e.preventDefault();traceState.idx=Math.min(traceState.steps.length-1,traceState.idx+1);renderTraceStep()}
+  else if(e.key==='Escape'){e.preventDefault();closeTrace()}
 });
 function editorKnown(){
   if(!edSrc||ed.value!==edSrc.code)return{};
@@ -1650,6 +3051,255 @@ $('#zipK').onclick=()=>zipProject(ed.value,$('#zipK'));
 $('#clearEd').onclick=()=>{setEditor('');ed.focus()};
 $('#aiExpK').onclick=()=>askAI('explain',ed.value,$('#outK').innerText,$('#aiK'));
 $('#aiPredK').onclick=()=>askAI('pred',ed.value,'',$('#aiK'));
+
+/* --- Python Kodu → Blok Atölyesi Dönüştürücü (pyToBlocks) --- */
+function pyStripInlineComment(line){
+  let q=null,i=0;
+  while(i<line.length){
+    const c=line[i];
+    if(q){if(c==='\\'){i+=2;continue}if(line.startsWith(q,i)){i+=q.length;q=null;continue}i++;continue}
+    if(line.startsWith('"""',i)||line.startsWith("'''",i)){q=line.slice(i,i+3);i+=3;continue}
+    if(c==='"'||c==="'"){q=c;i++;continue}
+    if(c==='#')return line.slice(0,i);
+    i++;
+  }
+  return line;
+}
+function pySplitTopArgs(s){
+  const res=[];let cur='',d=0,q=null,i=0;
+  while(i<s.length){
+    const c=s[i];
+    if(q){cur+=c;if(c==='\\'){if(s[i+1])cur+=s[++i];i++;continue}if(s.startsWith(q,i)){cur+=q.slice(1);i+=q.length;q=null;continue}i++;continue}
+    if(s.startsWith('"""',i)||s.startsWith("'''",i)){q=s.slice(i,i+3);cur+=q;i+=3;continue}
+    if(c==='"'||c==="'"){q=c;cur+=c;i++;continue}
+    if('([{'.includes(c))d++;
+    else if(')]}'.includes(c))d=Math.max(0,d-1);
+    else if(c===','&&d===0){res.push(cur.trim());cur='';i++;continue}
+    cur+=c;i++;
+  }
+  if(cur.trim()||res.length)res.push(cur.trim());
+  return res;
+}
+function pyUnwrapCall(expr,fnName){
+  const t=expr.trim();
+  const re=new RegExp('^'+fnName.replace('.','\\.')+'\\s*\\(');
+  const m=t.match(re);if(!m)return null;
+  let d=0,q=null,i=m[0].length-1;
+  for(;i<t.length;i++){
+    const c=t[i];
+    if(q){if(c==='\\'){i++;continue}if(t.startsWith(q,i)){i+=q.length-1;q=null}continue}
+    if(t.startsWith('"""',i)||t.startsWith("'''",i)){q=t.slice(i,i+3);i+=2;continue}
+    if(c==='"'||c==="'"){q=c;continue}
+    if('([{'.includes(c))d++;
+    else if(')]}'.includes(c)){
+      d--;
+      if(d===0)return i===t.length-1?t.slice(m[0].length,i).trim():null;
+    }
+  }
+  return null;
+}
+function pySplitTopHeader(stmt){
+  let d=0,q=null;
+  for(let i=0;i<stmt.length;i++){
+    const c=stmt[i];
+    if(q){if(c==='\\'){i++;continue}if(stmt.startsWith(q,i)){i+=q.length-1;q=null}continue}
+    if(stmt.startsWith('"""',i)||stmt.startsWith("'''",i)){q=stmt.slice(i,i+3);i+=2;continue}
+    if(c==='"'||c==="'"){q=c;continue}
+    if('([{'.includes(c))d++;
+    else if(')]}'.includes(c))d=Math.max(0,d-1);
+    else if(c===':'&&d===0)return[stmt.slice(0,i).trim(),stmt.slice(i+1).trim()];
+  }
+  return null;
+}
+function pyFindAssign(stmt){
+  let d=0,q=null;
+  for(let i=0;i<stmt.length;i++){
+    const c=stmt[i];
+    if(q){if(c==='\\'){i++;continue}if(stmt.startsWith(q,i)){i+=q.length-1;q=null}continue}
+    if(stmt.startsWith('"""',i)||stmt.startsWith("'''",i)){q=stmt.slice(i,i+3);i+=2;continue}
+    if(c==='"'||c==="'"){q=c;continue}
+    if('([{'.includes(c)){d++;continue}
+    if(')]}'.includes(c)){d=Math.max(0,d-1);continue}
+    if(d>0)continue;
+    if(c==='='){
+      const prev2=stmt.slice(Math.max(0,i-2),i),prev1=stmt[i-1]||'',nxt=stmt[i+1]||'';
+      if(nxt==='='||prev1==='='||prev1==='!'||prev1==='<'||prev1==='>'||prev1===':')continue;
+      if(prev2==='//' || prev2==='**'){
+        return{kind:'aug',lhs:stmt.slice(0,i-2).trim(),op:prev2+'=',rhs:stmt.slice(i+1).trim()};
+      }
+      if('+-*/%'.includes(prev1)){
+        return{kind:'aug',lhs:stmt.slice(0,i-1).trim(),op:prev1+'=',rhs:stmt.slice(i+1).trim()};
+      }
+      return{kind:'eq',lhs:stmt.slice(0,i).trim(),rhs:stmt.slice(i+1).trim()};
+    }
+  }
+  return null;
+}
+function pyLogicalLines(code){
+  const rawLines=String(code||'').replace(/\r\n?/g,'\n').split('\n');
+  const out=[];
+  let buf='',bufInd=0,d=0,tq=null;
+  for(let i=0;i<rawLines.length;i++){
+    const raw=rawLines[i].replace(/\t/g,'    ');
+    if(tq){
+      buf+='\n'+raw;
+      let k=0;
+      while(k<raw.length){if(raw[k]==='\\'){k+=2;continue}if(raw.startsWith(tq,k)){tq=null;k+=3;break}k++}
+      if(!tq&&d===0){out.push({ind:bufInd,text:buf});buf=''}
+      continue;
+    }
+    const trimmedFull=raw.trim();
+    if(!buf){
+      if(!trimmedFull)continue;
+      bufInd=raw.match(/^ */)[0].length;
+      if(trimmedFull.startsWith('#')){out.push({ind:bufInd,text:trimmedFull,isComment:true});continue}
+    }
+    const clean=pyStripInlineComment(raw);
+    if(!buf&&!clean.trim())continue;
+    buf+=(buf?' ':'')+clean.trim();
+    let k=0;
+    while(k<clean.length){
+      const c=clean[k];
+      if(clean.startsWith('"""',k)||clean.startsWith("'''",k)){
+        const q=clean.slice(k,k+3);k+=3;let closed=false;
+        while(k<clean.length){if(clean[k]==='\\'){k+=2;continue}if(clean.startsWith(q,k)){k+=3;closed=true;break}k++}
+        if(!closed){tq=q;break}
+        continue;
+      }
+      if(c==='"'||c==="'"){
+        const q=c;k++;
+        while(k<clean.length){if(clean[k]==='\\'){k+=2;continue}if(clean[k]===q){k++;break}k++}
+        continue;
+      }
+      if('([{'.includes(c))d++;
+      else if(')]}'.includes(c))d=Math.max(0,d-1);
+      k++;
+    }
+    if(tq||d>0||/\\\s*$/.test(clean)){buf=buf.replace(/\\\s*$/,'');continue}
+    out.push({ind:bufInd,text:buf});buf='';
+  }
+  if(buf.trim())out.push({ind:bufInd,text:buf.trim()});
+  return out;
+}
+function mkBlk(type,fields){
+  const b=newBlock(type);
+  if(fields)Object.assign(b.f,fields);
+  return b;
+}
+function pyStmtToBlock(stmt,prevType){
+  let m,inner;
+  if(stmt.startsWith('#'))return mkBlk('comment',{text:stmt.slice(1).replace(/^ /,'')});
+  if(/^(if|elif|else|for|while|def|class|try|except|finally|with|async|match|case)\b/.test(stmt)){
+    const hs=pySplitTopHeader(stmt);
+    if(hs){
+      const hdr=hs[0],rest=hs[1];
+      let blk=null;
+      if(/^if\s+__name__\s*==\s*["']__main__["']$/.test(hdr))blk=mkBlk('main',{});
+      else if((m=hdr.match(/^if\s+([\s\S]+)$/)))blk=mkBlk('if',{cond:m[1].trim()});
+      else if((m=hdr.match(/^elif\s+([\s\S]+)$/)))blk=mkBlk('elif',{cond:m[1].trim()});
+      else if(hdr==='else'){
+        if(prevType==='try'||prevType==='except')blk=mkBlk('tryelse',{});
+        else if(['forrange','forstep','repeat','forin','while'].includes(prevType))blk=mkBlk('loopelse',{});
+        else blk=mkBlk('else',{});
+      }else if((m=hdr.match(/^for\s+([\s\S]+?)\s+in\s+([\s\S]+)$/))){
+        const vName=m[1].trim(),iter=m[2].trim();
+        const rInner=pyUnwrapCall(iter,'range');
+        if(rInner!==null){
+          const rArgs=pySplitTopArgs(rInner);
+          if(rArgs.length===1&&vName==='_')blk=mkBlk('repeat',{n:rArgs[0]});
+          else if(rArgs.length===1)blk=mkBlk('forrange',{var:vName,a:'0',b:rArgs[0]});
+          else if(rArgs.length===2)blk=mkBlk('forrange',{var:vName,a:rArgs[0],b:rArgs[1]});
+          else if(rArgs.length===3)blk=mkBlk('forstep',{var:vName,a:rArgs[0],b:rArgs[1],s:rArgs[2]});
+        }
+        if(!blk)blk=mkBlk('forin',{var:vName,list:iter});
+      }else if((m=hdr.match(/^while\s+([\s\S]+)$/)))blk=mkBlk('while',{cond:m[1].trim()});
+      else if((m=hdr.match(/^def\s+__init__\s*\(\s*self(?:\s*,\s*([\s\S]*))?\)$/))){
+        blk=mkBlk('init',{params:(m[1]||'').trim()});
+      }else if(/^def\s+__str__\s*\(\s*self\s*\)$/.test(hdr)){
+        blk=mkBlk('strm',{});
+      }else if((m=hdr.match(/^def\s+([A-Za-z_ğüşıöçĞÜŞİÖÇ][\wğüşıöçĞÜŞİÖÇ]*)\s*\(([\s\S]*)\)$/))){
+        blk=mkBlk('def',{name:m[1],params:m[2].trim()});
+      }else if((m=hdr.match(/^class\s+([A-Za-z_ğüşıöçĞÜŞİÖÇ][\wğüşıöçĞÜŞİÖÇ]*)(?:\(([\s\S]*)\))?$/))){
+        blk=mkBlk('class',{name:m[1],base:(m[2]||'').trim()});
+      }else if(hdr==='try')blk=mkBlk('try',{});
+      else if((m=hdr.match(/^except(?:\s+([\s\S]+?))?(?:\s+as\s+([A-Za-z_]\w*))?$/))){
+        blk=mkBlk('except',{exc:(m[1]||'Exception').trim(),as:(m[2]||'').trim()});
+      }else if(hdr==='finally')blk=mkBlk('finally',{});
+      else blk=mkBlk('rawc',{h:hdr+':'});
+      return{blk,inlineBody:rest||null};
+    }
+  }
+  if(stmt==='pass')return mkBlk('pass',{});
+  if(stmt==='break')return mkBlk('break',{});
+  if(stmt==='continue')return mkBlk('continue',{});
+  if(stmt==='return')return mkBlk('return',{v:''});
+  if((m=stmt.match(/^return\s+([\s\S]+)$/)))return mkBlk('return',{v:m[1].trim()});
+  if((m=stmt.match(/^import\s+([A-Za-z_][\w.]*)\s+as\s+([A-Za-z_]\w*)$/)))return mkBlk('importas',{m:m[1],a:m[2]});
+  if((m=stmt.match(/^import\s+([\w., ]+)$/)))return mkBlk('import',{m:m[1].trim()});
+  if((m=stmt.match(/^from\s+([A-Za-z_][\w.]*)\s+import\s+([\s\S]+)$/)))return mkBlk('fromimport',{m:m[1],n:m[2].trim()});
+  if((m=stmt.match(/^del\s+([A-Za-z_ğüşıöçĞÜŞİÖÇ][\wğüşıöçĞÜŞİÖÇ]*)$/)))return mkBlk('del',{v:m[1]});
+  if((inner=pyUnwrapCall(stmt,'print'))!==null)return mkBlk('print',{v:inner});
+  const asg=pyFindAssign(stmt);
+  if(asg){
+    if(asg.kind==='aug'&&asg.lhs)return mkBlk('change',{var:asg.lhs,op:asg.op,v:asg.rhs});
+    if(asg.kind==='eq'&&asg.lhs){
+      const intIn=pyUnwrapCall(asg.rhs,'int');
+      if(intIn!==null){const p=pyUnwrapCall(intIn,'input');if(p!==null)return mkBlk('inputnum',{var:asg.lhs,p})}
+      const fltIn=pyUnwrapCall(asg.rhs,'float');
+      if(fltIn!==null){const p=pyUnwrapCall(fltIn,'input');if(p!==null)return mkBlk('inputfloat',{var:asg.lhs,p})}
+      const strIn=pyUnwrapCall(asg.rhs,'input');
+      if(strIn!==null)return mkBlk('input',{var:asg.lhs,p:strIn});
+      if((m=asg.lhs.match(/^self\.([A-Za-z_ğüşıöçĞÜŞİÖÇ][\wğüşıöçĞÜŞİÖÇ]*)$/)))return mkBlk('selfattr',{a:m[1],v:asg.rhs});
+      if(asg.lhs.includes(',')&&/^[A-Za-z_ğüşıöçĞÜŞİÖÇ][\wğüşıöçĞÜŞİÖÇ,\s]*$/.test(asg.lhs))return mkBlk('multi',{vars:asg.lhs,vals:asg.rhs});
+      return mkBlk('set',{var:asg.lhs,v:asg.rhs});
+    }
+  }
+  if((m=stmt.match(/^([A-Za-z_ğüşıöçĞÜŞİÖÇ][\wğüşıöçĞÜŞİÖÇ]*)\.append\(([\s\S]*)\)$/))){
+    const ap=pyUnwrapCall(stmt,m[1]+'.append');
+    if(ap!==null)return mkBlk('append',{list:m[1],v:ap});
+  }
+  if((m=stmt.match(/^@([A-Za-z_][\w.]*(?:\([\s\S]*\))?)$/)))return mkBlk('deco',{d:m[1]});
+  return mkBlk('raw',{code:stmt});
+}
+function pyToBlocks(code){
+  const items=pyLogicalLines(code);
+  const root=[];
+  const st=[{ind:-1,list:root}];
+  for(let i=0;i<items.length;i++){
+    const it=items[i];
+    while(st.length>1&&it.ind<=st[st.length-1].ind)st.pop();
+    const curList=st[st.length-1].list;
+    const prevBlk=curList.length?curList[curList.length-1]:null;
+    if(it.isComment){curList.push(mkBlk('comment',{text:it.text.slice(1).replace(/^ /,'')}));continue}
+    const res=pyStmtToBlock(it.text,prevBlk?prevBlk.type:null);
+    const blk=res.blk||res;
+    const inlineBody=res.blk?res.inlineBody:null;
+    if(blk.type==='pass'&&st.length>1&&curList.length===0&&items[i+1]&&items[i+1].ind>st[st.length-1].ind){
+      // Boş yer tutucu değilse koru
+    }
+    curList.push(blk);
+    if(B[blk.type]&&B[blk.type].c){
+      if(inlineBody){
+        const sub=pyStmtToBlock(inlineBody,null);
+        blk.c.push(sub.blk||sub);
+      }else{
+        st.push({ind:it.ind,list:blk.c});
+      }
+    }
+  }
+  return root;
+}
+function countBlocks(list){return list.reduce((n,b)=>n+1+countBlocks(b.c||[])+countBlocks(b.e||[]),0)}
+if($('#toBlocksBtn'))$('#toBlocksBtn').onclick=()=>{
+  const src=ed.value;
+  if(!src.trim()){blkToast('Aktarılacak Python kodu yok');return}
+  commit();
+  ws=pyToBlocks(src);
+  blkSrc=null;selBlk=null;
+  renderWS();
+  location.hash='bloklar';
+  blkToast(`Kod bloklara aktarıldı (${countBlocks(ws)} blok)`);
+};
 
 /* Satır satır açıklayıcı */
 const TURTLE={forward:'kaplumbağa ileri gider',backward:'kaplumbağa geri gider',right:'kaplumbağa sağa döner',left:'kaplumbağa sola döner',penup:'kalem kaldırılır',pendown:'kalem indirilir',color:'kalem rengi değişir',pensize:'kalem kalınlığı değişir',circle:'daire çizilir',goto:'(x, y) noktasına gidilir',speed:'çizim hızı ayarlanır',shape:'imlecin şekli belirlenir'};
@@ -1785,22 +3435,52 @@ function codeCard(it){
   }else if(/^\s*(import|from)\s+turtle/m.test(it.code)){out='<div class="ex-out"><div class="h">Çizim, çalıştırınca sahnede görünür.</div></div>'}
   return `<pre class="code">${hl(it.code)}</pre>${out}<div class="ex-act"><button class="btn sm primary" data-try="${it.id}">${off?'💻 Editörde aç':'▶ Editörde dene'}</button><button class="btn sm" data-blk="${blkKey(it)}" data-src="${it.id}">🧩 Bloklarla aç</button>${algOK(it)?`<button class="btn sm" data-alg="${it.id}">🧭 Algoritmasını sırala</button>`:''}<button class="btn sm" data-flow="${it.id}">🔀 Akış şeması</button></div><div class="flowbox" hidden></div>${badge?`<div class="ex-badge">${badge}</div>`:''}`;
 }
-function exCard(it){return `<div class="ex"><div class="ex-head"><span>🐍 Örnek ${it.no}: ${esc(it.t)}</span></div>${codeCard(it)}</div>`}
+function exCard(it){return `<div class="ex" id="ex-${it.id}"><div class="ex-head"><span>🐍 Örnek ${it.no}: ${esc(it.t)}</span></div>${codeCard(it)}</div>`}
 function quizCard(it){
-  return `<div class="task quizq" data-qid="${it.id}"><p><b>Soru ${it.no}.</b> ${esc(it.t)}</p>${it.code?`<pre class="code">${hl(it.code)}</pre>`:''}
+  return `<div class="task quizq" id="ex-${it.id}" data-qid="${it.id}"><p><b>Soru ${it.no}.</b> ${esc(it.t)}</p>${it.code?`<pre class="code">${hl(it.code)}</pre>`:''}
   <div class="opts">${it.opts.map((o,oi)=>`<button data-qo="${oi}">${String.fromCharCode(65+oi)}) ${esc(o)}</button>`).join('')}</div><div class="why" hidden></div>
   <div class="ex-act"><button class="btn sm" data-blk="${blkKey(it)}">🧩 Bloklarla kur</button>${algOK(it)?`<button class="btn sm" data-alg="${it.id}">🧭 Algoritmasını sırala</button>`:''}<button class="btn sm" data-try="${it.id}">💻 Editörde aç</button>${it.code?`<button class="btn sm" data-flow="${it.id}">🔀 Akış şeması</button>`:''}</div><div class="flowbox" hidden></div></div>`;
 }
-function taskCard(it){return `<div class="task"><p><b>Alıştırma ${it.no}.</b> ${esc(it.t)}</p><button class="btn sm" data-sol>💡 Çözümü göster</button><div class="sol" hidden>${codeCard(it)}</div></div>`}
+function taskCard(it){return `<div class="task" id="ex-${it.id}"><p><b>Alıştırma ${it.no}.</b> ${esc(it.t)}</p><button class="btn sm" data-sol>💡 Çözümü göster</button><div class="sol" hidden>${codeCard(it)}</div></div>`}
 
 /* ================= KİTAPÇIK ================= */
-let curCh=store.get('pyblok-ch3',0),done=new Set(store.get('pyblok-done3',[]));
+let curCh=store.get('pyblok-ch3',0),done=new Set(store.get('pyblok-done3',[])),bookQuery='';
 if(curCh>=BOOK.length)curCh=0;
+let bookIdxCache=null;
+function getBookSearchIndex(){
+  if(bookIdxCache)return bookIdxCache;
+  const entries=[];
+  BOOK.forEach((c,ci)=>{
+    const chRaw=`${c.part} ${c.t}`;
+    entries.push({tag:'Bölüm',ci,si:null,exId:null,title:`${ci===0?'Giriş':'Bölüm '+ci}: ${c.t}`,sub:c.part,tr:chRaw.toLocaleLowerCase('tr-TR'),fold:trFold(chRaw)});
+    c.sections.forEach((s,si)=>{
+      const secRaw=`${ci}.${si+1} ${s.h} ${c.t}`;
+      entries.push({tag:'Konu',ci,si,exId:null,title:`${ci}.${si+1} ${s.h}`,sub:c.t,tr:secRaw.toLocaleLowerCase('tr-TR'),fold:trFold(secRaw)});
+      allItems(s).forEach(it=>{
+        const kl=KLBL[it.kind]||'Örnek';
+        const itRaw=`${kl} ${it.no} ${it.t} ${s.h} ${c.t}`;
+        entries.push({tag:kl,ci,si,exId:it.id,title:`${kl} ${it.no}: ${it.t}`,sub:`${ci}.${si+1} ${s.h} · ${c.t}`,tr:itRaw.toLocaleLowerCase('tr-TR'),fold:trFold(itRaw)});
+      });
+    });
+  });
+  return bookIdxCache=entries;
+}
 function renderTOC(){
-  let last='';
-  $('#tocList').innerHTML=BOOK.map((c,i)=>{
-    const head=c.part!==last?`<li class="part">${c.part}</li>`:'';last=c.part;
-    return head+`<li><button data-ch="${i}" class="${i===curCh?'on':''} ${done.has(i)?'done':''}"><span class="n">${done.has(i)?'✓':i}</span><span class="tt">${c.t}</span></button></li>`}).join('');
+  const rawQ=bookQuery.trim(),isSearch=rawQ.length>0;
+  const tocEl=$('#tocList'),clrBtn=$('#bookSearchClr');
+  if(clrBtn)clrBtn.hidden=!isSearch;
+  if(tocEl)tocEl.classList.toggle('is-search',isSearch);
+  if(isSearch){
+    const termsTr=rawQ.toLocaleLowerCase('tr-TR').split(/\s+/).filter(Boolean);
+    const termsFold=trFold(rawQ).split(/\s+/).filter(Boolean);
+    const matches=getBookSearchIndex().filter(e=>termsTr.every((t,ti)=>e.tr.includes(t)||e.fold.includes(termsFold[ti]))).slice(0,50);
+    tocEl.innerHTML=matches.length?matches.map(m=>`<li><button type="button" data-ch="${m.ci}"${m.si!=null?` data-bsec="${m.si}"`:''}${m.exId?` data-bex="${m.exId}"`:''}><span class="bk-sr-top"><span class="bk-sr-tag">${esc(m.tag)}</span><span>${esc(m.title)}</span></span><span class="bk-sr-sub">${esc(m.sub)}</span></button></li>`).join(''):`<li class="pal-empty">“${esc(rawQ)}” ile eşleşen konu veya örnek bulunamadı.</li>`;
+  }else{
+    let last='';
+    tocEl.innerHTML=BOOK.map((c,i)=>{
+      const head=c.part!==last?`<li class="part">${c.part}</li>`:'';last=c.part;
+      return head+`<li><button data-ch="${i}" class="${i===curCh?'on':''} ${done.has(i)?'done':''}"><span class="n">${done.has(i)?'✓':i}</span><span class="tt">${c.t}</span></button></li>`}).join('');
+  }
   const p=Math.round(done.size/BOOK.length*100);$('#progBar').style.width=p+'%';
   $('#progTxt').textContent=`${done.size} / ${BOOK.length} bölüm tamamlandı (%${p})`;
 }
@@ -1914,8 +3594,29 @@ function renderChapter(){
   ${curCh<BOOK.length-1?`<button class="btn" data-go="${curCh+1}">${BOOK[curCh+1].t} →</button>`:'<span></span>'}</div>`;
   renderTOC();store.set('pyblok-ch3',curCh);bookFigs($('#chapter'));
 }
-function goCh(i,sec){curCh=i;renderChapter();const el=sec!=null?$('#sec-'+sec):$('#chapter');window.scrollTo({top:Math.max(0,el.getBoundingClientRect().top+window.scrollY-90)})}
-$('#tocList').addEventListener('click',e=>{const b=e.target.closest('[data-ch]');if(b)goCh(+b.dataset.ch)});
+function goCh(i,sec,exId,smooth){
+  if(curCh!==i){curCh=i;renderChapter()}
+  const el=(exId&&$('#ex-'+exId))||(sec!=null&&$('#sec-'+sec))||$('#chapter');
+  if(el){
+    window.scrollTo({top:Math.max(0,el.getBoundingClientRect().top+window.scrollY-90),behavior:smooth?'smooth':'auto'});
+    if(exId||sec!=null){el.classList.remove('book-hit');void el.offsetWidth;el.classList.add('book-hit')}
+  }
+}
+function clearBookSearch(focusInp){
+  bookQuery='';const inp=$('#bookSearch');if(inp){inp.value='';if(focusInp)inp.focus()}
+  renderTOC();
+}
+if($('#bookSearch')){
+  $('#bookSearch').addEventListener('input',e=>{bookQuery=e.target.value;renderTOC()});
+  $('#bookSearch').addEventListener('keydown',e=>{if(e.key==='Escape'&&bookQuery.trim()){e.preventDefault();clearBookSearch(true)}});
+}
+if($('#bookSearchClr'))$('#bookSearchClr').addEventListener('click',()=>clearBookSearch(true));
+$('#tocList').addEventListener('click',e=>{
+  const b=e.target.closest('[data-ch]');if(!b)return;
+  const sec=b.hasAttribute('data-bsec')?+b.dataset.bsec:null;
+  const exId=b.dataset.bex||null;
+  goCh(+b.dataset.ch,sec,exId,!!(sec!=null||exId));
+});
 function handleExButtons(e){
   const tr=e.target.closest('[data-try]');if(tr){loadExample(tr.dataset.try);location.hash='kod';return true}
   const bl=e.target.closest('[data-blk]');if(bl){loadPreset(bl.dataset.blk);location.hash='bloklar';return true}
@@ -2075,30 +3776,41 @@ function gvList(){const n=Object.keys(gvSt.done).length,tot=GOREV.reduce((a,m)=>
    <div class="gv-f">${[['all','Tümü',GOREV.length,n],['1','Kolay',cnt(1),dn(1)],['2','Orta',cnt(2),dn(2)],['3','Zor',cnt(3),dn(3)],['4','Uzman',cnt(4),dn(4)],['open','Kalan',GOREV.length-n,null]].map(([k,l,c,d])=>`<button data-gf="${k}" class="${gvFilter===k?'on':''}">${l} <small>${d==null?c:d+'/'+c}</small></button>`).join('')}</div>
    <select id="gvTopic" class="btn" aria-label="Konuya göre süz"><option value="">Tüm konular</option>${topics.map(t=>`<option ${t===gvTopic?'selected':''}>${esc(t)}</option>`).join('')}</select>
    <div class="gv-items">${L.map(m=>`<button data-gv="${m.id}" class="${m.id===gvCur?'on':''} ${gvSt.done[m.id]?'ok':''}"><span class="gv-no">${gvSt.done[m.id]?'✓':m.id}</span><span class="gv-tt">${esc(m.t)}<small>${esc(m.k)}</small></span><span class="gv-z z${m.z}">${GZ[m.z][0]}</span></button>`).join('')||'<p class="gv-sum">Bu süzgeçte görev yok.</p>'}</div>`}
+let gvIDE=null;
 function gvShowMission(){const m=gvM(gvCur)||GOREV[0];gvCur=m.id;store.set('pyblok-gorev-cur',gvCur);const code=gvSt.code[m.id]!=null?gvSt.code[m.id]:m.start;const tries=gvSt.tries[m.id]||0;
   const ex=m.tests.slice(0,2).map((t,i)=>`<div class="gv-ex"><b>Örnek ${i+1}</b>${t.inp.length?`<div><small>Girdi</small><pre>${esc(t.inp.join('\n'))}</pre></div>`:''}${t.post?`<div><small>Test kodu</small><pre>${esc(t.post)}</pre></div>`:''}<div><small>Beklenen çıktı</small><pre>${esc(t.out.replace(/\n$/,''))}</pre></div></div>`).join('');
   $('#gvMain').innerHTML=`<div class="kicker">Görev ${m.id} · ${esc(m.k)} · <span class="gv-z z${m.z}">${GZ[m.z][0]} · ${GZ[m.z][1]} puan</span>${gvSt.done[m.id]?' · <span class="gv-done">✓ Tamamlandı</span>':''}</div>
    <h2>${esc(m.t)}</h2><p class="gv-d">${m.d}</p><div class="gv-exs">${ex}</div>
-   <div class="editor gv-editor"><div class="gutter" id="gvGut">1</div><div class="ed-inner"><pre class="ed-hl" id="gvHl" aria-hidden="true"></pre><textarea id="gvEd" class="gv-ta" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Görev kodu"></textarea></div></div>
+   <div class="ed-shell" id="gvShell">
+     <div class="editor gv-editor"><div class="gutter" id="gvGut">1</div><div class="ed-inner"><div class="ed-bg" id="gvBg" aria-hidden="true"></div><pre class="ed-hl" id="gvHl" aria-hidden="true"></pre><textarea id="gvEd" class="gv-ta" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Görev kodu"></textarea></div></div>
+     <div class="ed-ac" id="gvAc" role="listbox" aria-label="Kod tamamlama önerileri" hidden></div>
+     <div class="ed-sig" id="gvSig" role="status" aria-live="polite" hidden></div>
+     <div class="ed-err-tip" id="gvErrTip" role="tooltip" hidden></div>
+   </div>
    <div class="bar gv-bar"><button class="btn run" id="gvRun">▶ Örnek 1 ile çalıştır</button><button class="btn primary" id="gvCheck">✓ Kontrol et (${m.tests.length} test)</button><button class="btn" id="gvHint">💡 İpucu</button><button class="btn" id="gvSol" ${tries<3&&!gvSt.done[m.id]?'disabled title="3 denemeden sonra açılır"':''}>👁 Çözüm${tries<3&&!gvSt.done[m.id]?` (${3-tries})`:''}</button><button class="btn" id="gvReset">↺ Başlangıç kodu</button><button class="btn" id="gvToEd">💻 Kod Editöründe aç</button><button class="btn" id="gvFlow">🔀 Akış şeması</button></div><div id="gvFlowBox" class="flowbox" hidden></div>
    <div class="gv-hint" id="gvHintBox" hidden>💡 ${esc(m.h)}</div><div id="gvSolBox" hidden></div>
    <div class="console gv-con" id="gvOut"></div><div id="gvRes"></div>
    <div class="gv-nav">${m.id>1?`<button class="btn" data-gv="${m.id-1}">← Önceki</button>`:'<span></span>'}${m.id<GOREV.length?`<button class="btn" data-gv="${m.id+1}">Sonraki →</button>`:'<span></span>'}</div>`;
-  const ta=$('#gvEd');ta.value=code;gvRefresh();
-  ta.addEventListener('input',()=>{gvRefresh();gvSt.code[m.id]=ta.value;gvSave()});
-  ta.addEventListener('scroll',gvSync);
-  ta.addEventListener('keydown',e=>{const s=ta.selectionStart,en=ta.selectionEnd,v=ta.value;
-    if(e.key==='Tab'){e.preventDefault();if(e.shiftKey){const ls=v.lastIndexOf('\n',s-1)+1;if(v.slice(ls,ls+4)==='    '){ta.setRangeText('',ls,ls+4,'end')}}else ta.setRangeText('    ',s,en,'end');ta.dispatchEvent(new Event('input'))}
-    else if(e.key==='Enter'){const ls=v.lastIndexOf('\n',s-1)+1;const line=v.slice(ls,s);let ind=line.match(/^ */)[0];if(/:\s*$/.test(line))ind+='    ';e.preventDefault();ta.setRangeText('\n'+ind,s,en,'end');ta.dispatchEvent(new Event('input'))}
-    else if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();gvCheck()}});
+  const ta=$('#gvEd');
+  gvIDE=createCodeIDE({
+    shell:$('#gvShell'),ta,hlEl:$('#gvHl'),gutEl:$('#gvGut'),bgEl:$('#gvBg'),
+    acEl:$('#gvAc'),sigEl:$('#gvSig'),errTipEl:$('#gvErrTip'),statusEls:null,
+    onRun:()=>gvCheck(),
+    onUserEdit:val=>{gvSt.code[m.id]=val;gvSave()}
+  });
+  gvIDE.setValue(code);
   $('#gvRun').onclick=()=>gvRunOne();$('#gvFlow').onclick=()=>{const b=$('#gvFlowBox');if(!b.hidden){b.hidden=true;return}showFlow(b,ta.value,'Senin kodunun akış şeması')};$('#gvCheck').onclick=gvCheck;
   $('#gvHint').onclick=()=>{$('#gvHintBox').hidden=!$('#gvHintBox').hidden};
-  $('#gvSol').onclick=()=>{const b=$('#gvSolBox');b.hidden=!b.hidden;b.innerHTML=`<p class="gv-sum">Örnek çözüm (farklı çözümler de doğrudur):</p><pre class="gv-solpre">${hl(m.sol)}</pre><button class="btn sm" id="gvUseSol">Çözümü düzenleyiciye al</button>`;const u=$('#gvUseSol');if(u)u.onclick=()=>{ta.value=m.sol;ta.dispatchEvent(new Event('input'))}};
-  $('#gvReset').onclick=()=>{if(ta.value!==m.start&&!confirm('Kodun başlangıç hâline dönsün mü?'))return;ta.value=m.start;ta.dispatchEvent(new Event('input'))};
+  $('#gvSol').onclick=()=>{const b=$('#gvSolBox');b.hidden=!b.hidden;b.innerHTML=`<p class="gv-sum">Örnek çözüm (farklı çözümler de doğrudur):</p><pre class="gv-solpre">${hl(m.sol)}</pre><button class="btn sm" id="gvUseSol">Çözümü düzenleyiciye al</button>`;const u=$('#gvUseSol');if(u)u.onclick=()=>{gvIDE.setValue(m.sol);gvSt.code[m.id]=m.sol;gvSave()}};
+  $('#gvReset').onclick=()=>{if(ta.value!==m.start&&!confirm('Kodun başlangıç hâline dönsün mü?'))return;gvIDE.setValue(m.start);gvSt.code[m.id]=m.start;gvSave()};
   $('#gvToEd').onclick=()=>{setEditor(ta.value+(m.tests[0].post?'\n\n# test\n'+m.tests[0].post+'\n':''));location.hash='kod'};
   gvList()}
-function gvRefresh(){const ta=$('#gvEd');$('#gvHl').innerHTML=hl(ta.value)+'\n ';const n=ta.value.split('\n').length;let g='';for(let i=1;i<=n;i++)g+=i+'\n';$('#gvGut').textContent=g;gvSync()}
-function gvSync(){const ta=$('#gvEd');$('#gvHl').scrollTop=ta.scrollTop;$('#gvHl').scrollLeft=ta.scrollLeft;$('#gvGut').scrollTop=ta.scrollTop}
+function gvMarkErr(errTxt,userCode){
+  if(!gvIDE)return;
+  if(!errTxt){gvIDE.clearError();return}
+  const lm=String(errTxt).match(/(?:on line|satır)\s+(\d+)/i);
+  if(lm){const ln=+lm[1],maxLn=userCode.split('\n').length;if(ln>=1&&ln<=maxLn)gvIDE.setError(ln,errTxt)}
+}
 const GV_MARK='§§§';
 function gvExec(code,inputs){return new Promise(resolve=>{let out='';const q=inputs.slice();
   Sk.configure({output:t=>{out+=t},read:x=>{if(Sk.builtinFiles===undefined||Sk.builtinFiles.files[x]===undefined)throw"Dosya bulunamadı: '"+x+"'";return Sk.builtinFiles.files[x]},
@@ -2110,16 +3822,16 @@ async function gvTest(code,t){const full=code+(t.post?'\nprint("'+GV_MARK+'")\n'
   if(t.post){const i=got.indexOf(GV_MARK+'\n');got=i>=0?got.slice(i+GV_MARK.length+1):(r.err?'':got)}
   return {ok:!r.err&&gvNorm(got)===gvNorm(t.out),got,err:r.err}}
 function gvReady(){if(typeof engineReady==='function'&&engineReady())return true;$('#gvRes').innerHTML='<div class="result bad">Python motoru yüklenemedi. İnternet bağlantını kontrol edip sayfayı yenile.</div>';return false}
-async function gvRunOne(){if(gvBusy||running||!gvReady())return;gvBusy=true;const m=gvM(gvCur);const t=m.tests[0];const out=$('#gvOut');out.innerHTML='';$('#gvRes').innerHTML='';
+async function gvRunOne(){if(gvBusy||running||!gvReady())return;gvBusy=true;if(gvIDE)gvIDE.clearError();const m=gvM(gvCur);const t=m.tests[0];const out=$('#gvOut');out.innerHTML='';$('#gvRes').innerHTML='';const uCode=$('#gvEd').value;
   if(t.inp.length)appendOut(out,'› girdi: '+t.inp.join(' | ')+'\n','hint');
-  const r=await gvExec($('#gvEd').value+(t.post?'\n'+t.post+'\n':''),t.inp);appendOut(out,r.out);if(r.err){appendOut(out,'\n✖ '+r.err+'\n','err');const k=r.err.match(/^(\w+Error)/);if(k&&HINTS[k[1]])appendOut(out,'💡 '+HINTS[k[1]]+'\n','hint')}else appendOut(out,'\n✔ Program tamamlandı.\n','ok');gvBusy=false}
-async function gvCheck(){if(gvBusy||running||!gvReady())return;gvBusy=true;const m=gvM(gvCur);const code=$('#gvEd').value;$('#gvOut').innerHTML='';
-  const res=$('#gvRes');res.innerHTML='<div class="result">⏳ Testler çalışıyor…</div>';const rows=[];let pass=0;
-  for(let i=0;i<m.tests.length;i++){const t=m.tests[i];const r=await gvTest(code,t);if(r.ok)pass++;rows.push({t,r,i})}
+  const r=await gvExec(uCode+(t.post?'\n'+t.post+'\n':''),t.inp);appendOut(out,r.out);if(r.err){appendOut(out,'\n✖ '+r.err+'\n','err');const k=r.err.match(/^(\w+Error)/);const h=(k&&HINTS[k[1]])?HINTS[k[1]]:'';if(h)appendOut(out,'💡 '+h+'\n','hint');gvMarkErr(r.err+(h?' — '+h:''),uCode)}else appendOut(out,'\n✔ Program tamamlandı.\n','ok');gvBusy=false}
+async function gvCheck(){if(gvBusy||running||!gvReady())return;gvBusy=true;if(gvIDE)gvIDE.clearError();const m=gvM(gvCur);const code=$('#gvEd').value;$('#gvOut').innerHTML='';
+  const res=$('#gvRes');res.innerHTML='<div class="result">⏳ Testler çalışıyor…</div>';const rows=[];let pass=0,firstErr=null;
+  for(let i=0;i<m.tests.length;i++){const t=m.tests[i];const r=await gvTest(code,t);if(r.ok)pass++;else if(!firstErr&&r.err)firstErr=r.err;rows.push({t,r,i})}
   const all=pass===m.tests.length;gvSt.tries[m.id]=(gvSt.tries[m.id]||0)+1;const fresh=all&&!gvSt.done[m.id];if(all)gvSt.done[m.id]=Date.now();gvSave();
   res.innerHTML=(all?`<div class="result good">🎉 Tüm testler geçti! ${fresh?`+${GZ[m.z][1]} puan`:'Bu görev zaten tamamlanmıştı.'}${m.id<GOREV.length?` <button class="btn sm" data-gv="${m.id+1}">Sonraki görev →</button>`:''}</div>`:`<div class="result bad">${pass} / ${m.tests.length} test geçti. Kırmızı testleri incele.</div>`)
    +rows.map(({t,r,i})=>`<details class="gv-t ${r.ok?'ok':'no'}" ${r.ok?'':'open'}><summary>${r.ok?'✔':'✖'} Test ${i+1}${t.inp.length?' · girdi: '+esc(t.inp.join(' | ')):''}</summary>${t.post?`<p><small>Test kodu</small></p><pre>${esc(t.post)}</pre>`:''}<div class="gv-cmp"><div><small>Beklenen</small><pre>${esc(gvNorm(t.out))}</pre></div><div><small>Senin çıktın</small><pre>${esc(gvNorm(r.got))}${r.err?'\n✖ '+esc(r.err):''}</pre></div></div></details>`).join('');
-  gvBusy=false;gvBadge();if(fresh||gvSt.tries[m.id]===3)gvShowMission();if(fresh||gvSt.tries[m.id]===3){$('#gvRes').innerHTML=res.innerHTML}gvList()}
+  gvBusy=false;gvBadge();if(fresh||gvSt.tries[m.id]===3)gvShowMission();if(fresh||gvSt.tries[m.id]===3){$('#gvRes').innerHTML=res.innerHTML}if(firstErr)gvMarkErr(firstErr,code);gvList()}
 function gvShow(){gvList();if(!$('#gvEd')||+$('#gvMain').dataset.id!==gvCur){gvShowMission();$('#gvMain').dataset.id=gvCur}}
 $('#gvList').addEventListener('change',e=>{if(e.target.id==='gvTopic'){gvTopic=e.target.value;gvList()}});
 document.addEventListener('click',e=>{const f=e.target.closest('[data-gf]');if(f){gvFilter=f.dataset.gf;gvList();return}
@@ -2134,7 +3846,7 @@ let viewSet=Object.assign({},VIEW_DEF,store.get('pyblok-gorunum',{}));
 function applyView(){const r=document.documentElement;r.dataset.ctheme=viewSet.theme;
   ['ed','con','blk','gen','book','bcode','alg','gvt'].forEach(k=>r.style.setProperty('--'+k+'-fs',viewSet[k]+'px'));
   $$('.cThemeSel').forEach(t=>t.value=viewSet.theme);$$('[data-fsv]').forEach(b=>b.textContent=viewSet[b.dataset.fsv]);
-  store.set('pyblok-gorunum',viewSet);if($('#ed'))try{syncScroll()}catch(e){}
+  store.set('pyblok-gorunum',viewSet);if($('#ed'))try{syncScroll();if(typeof updateEdStatus==='function')updateEdStatus()}catch(e){}
   $$('#ws input[data-f]').forEach(inp=>inp.style.width=`calc(${Math.max(2,inp.value.length)}ch + 18px)`)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fs]');if(b){const k=b.dataset.fs;viewSet[k]=Math.max(10,Math.min(32,viewSet[k]+ +b.dataset.d));applyView();return}
   if(e.target.closest('#fsReset')){Object.assign(viewSet,{theme:VIEW_DEF.theme,ed:VIEW_DEF.ed,con:VIEW_DEF.con});applyView();return}
@@ -2159,7 +3871,9 @@ window.addEventListener('hashchange',()=>{showView();window.scrollTo(0,0)});
   $('#presetSel').innerHTML='<option value="">📂 Kitaptan ya da hazır projelerden yükle…</option>'+optionsHTML(true);
   $('#exSel').innerHTML='<option value="">📂 Kitaptan örnek ya da alıştırma çözümü yükle…</option>'+optionsHTML(false);
   $('#exSel').onchange=e=>{if(e.target.value)loadExample(e.target.value);e.target.value=''};
-  const sc=store.get('pyblok-code',null);if(sc!=null)setEditor(sc);else loadExample('c2s1e1');
+  const sc=store.get('pyblok-code',null);
+  initTabs(sc!=null?sc:exCode('c2s1e1'));
+  if(sc==null&&edTabs.length===1&&edTabs[0].code===exCode('c2s1e1')){edSrc={key:'c2s1e1',code:ed.value};edTabs[0].src=edSrc;saveTabsStore()}
   renderChapter();
   const first=BOOK[algCh]&&BOOK[algCh].sections.flatMap(allItems).find(algOK);
   if(first)openAlgById(first.id);else{renderAlgList();renderAlg()}
@@ -2167,6 +3881,101 @@ window.addEventListener('hashchange',()=>{showView();window.scrollTo(0,0)});
   const eng=$('#engine');
   if(engineReady()){eng.textContent='✅ Python hazır';eng.className='engine ok'}else{eng.textContent='⚠️ Python motoru yüklenemedi';eng.className='engine bad'}
   initCaps();
+})();
+
+/* ================= ÖĞRENCİ İLERLEMESİ YEDEKLE / YÜKLE (JSON) ================= */
+(function(){
+  const KNOWN_KEYS=['pyblok-ws2','pyblok-clip','pyblok-code','pyblok-tabs','pyblok-ch3','pyblok-done3','pyblok-quiz','pyblok-algch','pyblok-alg3','pyblok-gorev','pyblok-gorev-cur','pyblok-gorunum'];
+  const wrap=$('#backupWrap'),btn=$('#backupMenuBtn'),pop=$('#backupPop');
+  const expBtn=$('#exportBackupBtn'),impBtn=$('#importBackupBtn'),fileIn=$('#backupFileIn');
+  if(!btn||!pop)return;
+
+  function closePop(){pop.hidden=true;btn.setAttribute('aria-expanded','false')}
+  btn.addEventListener('click',e=>{
+    e.stopPropagation();
+    const open=pop.hidden;
+    pop.hidden=!open;btn.setAttribute('aria-expanded',String(open));
+  });
+  document.addEventListener('pointerdown',e=>{if(!pop.hidden&&wrap&&!wrap.contains(e.target))closePop()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden){e.preventDefault();closePop();btn.focus()}});
+
+  expBtn.addEventListener('click',()=>{
+    const data={};
+    const allKeys=new Set(KNOWN_KEYS);
+    try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('pyblok-'))allKeys.add(k)}}catch(e){}
+    for(const k of allKeys){
+      const v=store.get(k,undefined);
+      if(v!==undefined)data[k]=v;
+    }
+    const payload={app:'pyblok-atolyesi',version:1,exportedAt:new Date().toISOString(),data};
+    try{
+      const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'});
+      const url=URL.createObjectURL(blob);
+      const a=document.createElement('a');a.href=url;a.download='pyblok-yedek.json';a.style.display='none';
+      document.body.append(a);a.click();a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),1500);
+      closePop();
+      blkToast('✔ Yedek indirildi (pyblok-yedek.json)');
+    }catch(e){blkToast('✖ Yedek oluşturulamadı')}
+  });
+
+  function validEntry(k,v){
+    if(v===null||v===undefined)return false;
+    if(k==='pyblok-ws2'||k==='pyblok-done3'||k==='pyblok-alg3')return Array.isArray(v);
+    if(k==='pyblok-code')return typeof v==='string';
+    if(k==='pyblok-ch3'||k==='pyblok-algch'||k==='pyblok-gorev-cur')return typeof v==='number'&&Number.isFinite(v);
+    if(k==='pyblok-tabs')return typeof v==='object'&&!Array.isArray(v)&&Array.isArray(v.tabs);
+    if(k==='pyblok-quiz'||k==='pyblok-gorunum'||k==='pyblok-gorev')return typeof v==='object'&&!Array.isArray(v);
+    if(k==='pyblok-clip')return typeof v==='object';
+    return k.startsWith('pyblok-');
+  }
+
+  function reloadUIFromStore(){
+    viewSet=Object.assign({},VIEW_DEF,store.get('pyblok-gorunum',{}));
+    applyView();
+    const savedWS=store.get('pyblok-ws2',null);
+    if(Array.isArray(savedWS)&&savedWS.length){ws=cleanWS(savedWS);uid=maxId(ws);blkSrc=null}
+    else{ws=build(PRESETS.merhaba.b);blkSrc='merhaba'}
+    blkClip=store.get('pyblok-clip',null);
+    hist=[];selBlk=null;
+    renderPalette();renderWS();
+    const sc=store.get('pyblok-code',null);
+    initTabs(sc!=null?sc:exCode('c2s1e1'));
+    curCh=store.get('pyblok-ch3',0);if(curCh<0||curCh>=BOOK.length)curCh=0;
+    done=new Set(store.get('pyblok-done3',[]));
+    renderChapter();
+    algCh=store.get('pyblok-algch',1);
+    algSolved=new Set(store.get('pyblok-alg3',[]));
+    const first=BOOK[algCh]&&BOOK[algCh].sections.flatMap(allItems).find(algOK);
+    if(first)openAlgById(first.id);else{renderAlgList();renderAlg()}
+    gvSt=store.get('pyblok-gorev',{done:{},code:{},tries:{}});
+    gvSt.done=gvSt.done||{};gvSt.code=gvSt.code||{};gvSt.tries=gvSt.tries||{};
+    gvCur=store.get('pyblok-gorev-cur',1);
+    gvBadge();gvList();
+    if($('#gvEd'))gvShowMission();
+    showView();
+  }
+
+  impBtn.addEventListener('click',()=>fileIn.click());
+  fileIn.addEventListener('change',async e=>{
+    const file=e.target.files&&e.target.files[0];
+    if(!file)return;
+    try{
+      const raw=await file.text();
+      const parsed=JSON.parse(raw);
+      if(!parsed||typeof parsed!=='object'||Array.isArray(parsed))throw new Error('bad_root');
+      const bag=(parsed.data&&typeof parsed.data==='object'&&!Array.isArray(parsed.data))?parsed.data:parsed;
+      const entries=Object.entries(bag).filter(([k,v])=>k.startsWith('pyblok-')&&validEntry(k,v));
+      if(!entries.length){alert('Geçersiz yedek dosyası: PyBlok ilerleme verisi bulunamadı.');e.target.value='';return}
+      for(const[k,v]of entries)store.set(k,v);
+      reloadUIFromStore();
+      closePop();
+      blkToast(`✔ Yedek yüklendi (${entries.length} veri alanı güncellendi)`);
+    }catch(err){
+      alert('Yedek dosyası okunamadı. Lütfen geçerli bir pyblok-yedek.json dosyası seçin.');
+    }
+    e.target.value='';
+  });
 })();
 
 /* Mobil: görünüm ayar çubuklarını katlanabilir yap */
